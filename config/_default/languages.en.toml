@@ -1,0 +1,24 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 1
+title = "Domus Cloud"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  dateFormat = "2 January 2006"
+  # logo = "img/logo.png"
+  # secondaryLogo = "img/secondary-logo.png"
+  description = "Website and Documentation for Domus Cloud"
+  # copyright = ""
+
+[params.author]
+  name = "Ed"
+  # image = "img/logo.png"
+  headline = "Infrastructure for your home, on your terms"
+  bio = "Domus Cloud maintainer."
+  links = [
+    { github = "https://github.com/DazEdword" },
+  ]

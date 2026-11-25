@@ -1,0 +1,70 @@
+# -- Main Menu --
+# The main menu is displayed in the header at the top of the page.
+# Acceptable parameters are name, pageRef, page, url, title, weight.
+#
+# The simplest menu configuration is to provide:
+#   name, pageRef and weight.
+#
+# Refer to the theme docs for more details:
+# https://blowfish.page/docs/getting-started/#menus
+
+[[main]]
+  name = "Docs"
+  identifier = "docs"
+  pageRef = "/docs"
+  weight = 10
+
+# -- Docs dropdown --
+# The four Diátaxis quadrants, nested under Docs.
+
+[[main]]
+  name = "Tutorials"
+  pre = "graduation-cap"
+  pageRef = "/docs/tutorials"
+  parent = "docs"
+  weight = 10
+
+[[main]]
+  name = "How-to"
+  pre = "list-check"
+  pageRef = "/docs/how-to"
+  parent = "docs"
+  weight = 20
+
+[[main]]
+  name = "Reference"
+  pre = "search"
+  pageRef = "/docs/reference"
+  parent = "docs"
+  weight = 30
+
+[[main]]
+  name = "Explanation"
+  pre = "lightbulb"
+  pageRef = "/docs/explanation"
+  parent = "docs"
+  weight = 40
+
+[[main]]
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 20
+
+[[main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30
+
+[[main]]
+  name = "GitHub"
+  pre = "github"
+  url = "https://github.com/DazEdword/domus"
+  weight = 40
+
+# -- Footer Menu --
+# The footer menu is displayed at the bottom of the page, just before
+# the copyright notice.
+#
+# [[footer]]
+#   name = "Privacy"
+#   url = "https://external-link"
