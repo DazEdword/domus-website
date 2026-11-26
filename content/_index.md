@@ -15,7 +15,7 @@ heroButtons:
     github: "DazEdword/domus"
 ---
 
-## One platform. Your services, your hardware, your rules
+## One platform. Your services, your hardware, your rules.
 
 {{< feature-grid columns="4" >}}
 {{< feature icon="image" title="Photos" >}}
