@@ -16,4 +16,3 @@ planning a change, evaluating whether Domus fits your setup, or wondering about 
 - [Security model](/docs/explanation/security-model/)
 - [Backup strategy](/docs/explanation/backup-strategy/)
 - [Why HTTPS everywhere](/docs/explanation/why-https-everywhere/)
-
