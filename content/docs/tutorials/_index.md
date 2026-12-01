@@ -13,7 +13,7 @@ you are new to Domus and want to see it run before understanding every
 moving part.
 
 1. **[Getting Started](/docs/tutorials/getting-started/)**: your first demo working stack in ~15 minutes, entirely on your own machine (the `dev` environment). No domain, server, or accounts required.
-2. **[First Production Deploy](/docs/tutorials/first-production-deploy/)**: the complete journey towards a live SSO-protected cloud with backups proven and family members onboarded.
+2. **[First Production Deploy](/docs/tutorials/first-production-deploy/)**: the complete journey towards a live SSO-protected cloud with backups proven and family members added.
 
 If instead you have a **specific task** ("set up deSEC", "rotate a
 secret"), go to [How-to Guides](/docs/how-to/). If you want to **look

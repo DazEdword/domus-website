@@ -14,7 +14,7 @@ A Domus project is expected to be:
 1. Hosted in exactly **one place**: at home (`homelab`) or on a VPS (`prod`).
 2. Managed from another computer (the control node).
 
-`domus init` (and the onboarding wizard) asks about the target deployment env early in the process, and generates `dev` plus that single hosting environment.
+`domus init`, the project wizard, asks about the target deployment env early in the process, and generates `dev` plus that single hosting environment. What it means to manage the project from a separate machine is covered in [two devices, one control plane](#two-devices-one-control-plane).
 
 The `dev` profile exists in both worlds regardless of what you pick:
 always localhost, self-signed TLS, Mailpit, with seeded test users. It is a complete local environment, not a second deployment target.
@@ -44,21 +44,12 @@ seat of control.
 {{< mermaid >}}
 ```mermaid
 flowchart LR
-    You(["🙋 You"])
-
-    subgraph ControlNode["Control node"]
-        CLI["domus CLI<br/>repo - age keys - SSH key - dev environment"]
-    end
-
-    subgraph Host["Production Host (homelab box or VPS)"]
-        Stack["Clodu backend"]
-    end
-
+    CN["Control node<br/>every domus command runs here<br/>repo · age keys · SSH key · dev profile"]
+    HOST["Host<br/>homelab box or VPS<br/>the stack runs here"]
     B2[("Backblaze B2<br/>encrypted snapshots")]
 
-    You ==>|"every command runs here"| CLI
-    CLI ==>|"SSH - rsync and injected secrets"| Stack
-    Stack -->|"restic, daily"| B2
+    CN ==>|"SSH: rsync + injected secrets"| HOST
+    HOST -->|"restic, daily"| B2
 ```
 {{< /mermaid >}}
 
@@ -75,7 +66,7 @@ The `dev` profile lives on the control node too. You iterate locally, then ship 
 
 **Picking the control node.**
 
-Any modest unix machine (Linux or MacOs) should suffice. Domus Cloud has been tested thoroughly with Ubuntu 24 and Linux Mint.
+Any modest unix machine (Linux or macOS) should suffice. Domus Cloud has been tested thoroughly with Ubuntu 24 and Linux Mint.
 
 If you're picking the **homelab** target, it is assumed that
 the host resolves to a private LAN IP, so the control node must be inside the network, on the LAN itself, or WireGuarded in like every other device
@@ -85,17 +76,17 @@ On the **VPS** path the control node can be anywhere with SSH reach to the publi
 
 ## Which one is for you?
 
-**Pick homelab if** you already run a home server or want a reason to, your router will let you point DNS for your domain at a LAN address, you can stand up WireGuard for off-LAN devices, and you're comfortable owning those pieces. The setup the docs walk you through is longer
+**Pick homelab if** you already run a home server or want a reason to, your router will let you point DNS for your domain at a LAN address, you can stand up WireGuard for off-LAN devices, and you're comfortable owning those pieces. The setup the docs describe is longer
 ([deSEC](/docs/how-to/set-up-desec/),
 [homelab network](/docs/how-to/prepare-homelab-network/)) but the steady state is the most private topology you can run: nothing listening on any public port, with real wildcard certificates.
 
 **Pick prod (VPS) if** you want family cloud uptime independent of your household's power and router, travel frequently, or your router isn't flexible enough to be configured properly. Everything is documented and automatable from the provider's fresh Ubuntu image down to the last container. This is the path the [first production deploy tutorial](/docs/tutorials/first-production-deploy/)
-walks.
+covers.
 
 ## What doesn't change with your choice
 
 - `dev` first, always: it costs nothing and
-  [walks all the SSO/TLS behavior](/docs/tutorials/getting-started/)
+  [exercises all the SSO/TLS behavior](/docs/tutorials/getting-started/)
   without touching the hosting environment.
 - B2 buckets: plan **one per environment** either way
   ([prepare B2](/docs/how-to/prepare-backblaze-b2/)).
