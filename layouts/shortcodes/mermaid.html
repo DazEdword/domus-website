@@ -1,0 +1,13 @@
+{{- /*
+  Mermaid diagrams are written inside ```mermaid fences so that editors
+  (e.g. the VS Code Markdown preview) render them natively. Hugo receives
+  the raw fences in .Inner, so strip them before handing the source to
+  mermaid.js. Falls back gracefully when no fences are present.
+*/ -}}
+{{- $inner := trim .Inner " \n" -}}
+{{- if hasPrefix $inner "```" -}}
+  {{- $inner = $inner | strings.TrimPrefix "```mermaid" | strings.TrimPrefix "```" -}}
+  {{- $inner = $inner | strings.TrimSuffix "```" -}}
+  {{- $inner = trim $inner " \n" -}}
+{{- end -}}
+<pre class="not-prose mermaid">{{ $inner | safeHTML }}</pre>
