@@ -1,0 +1,266 @@
+---
+title: "The onboarding journey"
+date: 2026-11-24
+draft: false
+weight: 20
+summary: "The full journey from scratch to a running family cloud: what the project wizard and onboarding each cover, which steps only a person can do, and why the order matters."
+tags: ["onboarding", "journey"]
+showTableOfContents: true
+showBreadcrumbs: true
+---
+
+A Domus deployment becomes real through an ordered sequence of **user
+steps** (accounts, decisions, and records at your registrar) and **domus
+steps** (the CLI automating or confirming each stage). Most user steps
+sit outside anything the CLI can do for you, so it helps to name the two
+CLI features apart:
+
+| Feature | Command | What it covers |
+| ------- | ------- | -------------- |
+| **project wizard** | `domus init` | ~25 questions about the project, then it writes `project.yaml` (source of truth). |
+| **onboarding** | `domus onboard` | A stage-by-stage checklist over the whole journey, including bootstrapping, setup, configuration, deployment, and health checks. It automates and verifies what it can, waits for your confirmation before risky steps, and lists the user steps without performing them. |
+
+`domus status` reports the same progress at any time without changing anything.
+
+## Who does what
+
+| Tag | Meaning |
+| --- | ------- |
+| **You** | User-only. No command performs this; you do it, but the how-to guides can assist you. |
+| **domus** | Automated. The CLI handles it, either directly or after you confirm the proposed action. |
+
+## Prerequisites and preparation
+
+Everything in this stage is work that you as the user need to perform. Do it before any command
+matters, and start the slow pieces early. DNS propagation is measured in
+**24 to 48 hours**.
+
+1. [Choose the hosting model](/docs/how-to/choose-hosting/): homelab or
+   VPS, and remember that it's one home per project.
+2. [Register a domain](/docs/how-to/prepare-a-domain/). Your registrar
+   must let you edit nameservers, and ideally DNSSEC records for the
+   homelab path.
+3. Host preparation, one branch only:
+   - *(homelab)*
+     1. [Set up deSEC](/docs/how-to/set-up-desec/): account → zone → NS
+        delegation → DS record → API token. Propagation can take 24 to
+        48 hours, so start here first.
+     2. [Prepare the homelab network](/docs/how-to/prepare-homelab-network/):
+        a static LAN IP, router DNS for `*.<domain>`, a WireGuard server
+        and client profiles, and an optional NFS share for the local
+        backup copy.
+   - *(prod)*
+     1. [Rent the VPS](/docs/how-to/provision-a-host/#before-you-rent):
+        Ubuntu 24.04+, 2 GB RAM / 2 CPU / 50 GB disk, **root SSH on
+        port 22**, and a provider firewall open on 22/80/443.
+4. [Prepare Backblaze B2](/docs/how-to/prepare-backblaze-b2/): one
+   bucket per environment, and an application key with **list + delete**
+   rights (restic prune needs delete).
+5. [Prepare SMTP](/docs/how-to/prepare-smtp/): record the host, port,
+   user, and from-address. Many providers require 2FA before an app
+   password can be minted, and SPF/DKIM decide whether your mail is
+   deliverable.
+6. [Prepare the control node](/docs/how-to/prepare-ssh/#prepare-the-control-node):
+   install `domus`, `sops`, `age`, `rsync`, `ansible-core`, and git, and
+   create an SSH keypair.
+7. [Collect the project wizard's answers](/docs/how-to/start-a-project/#before-you-run-init):
+   project name and slug, realm, admin email, **a real ACME email**,
+   timezone, hostnames, family roster, user-count tier, restic repo URL,
+   and remote coordinates.
+8. *(optional)* Plan `external_services`. The `<slug>-edge` network is
+   created **by hand, once per host**, an intentional manual step.
+
+## Project scaffold
+
+This is the first stage where the CLI does most of the work, though the
+vault keys remain your responsibility.
+
+1. **domus**: create the project directory
+   (`mkdir ~/my-homecloud && cd`).
+2. **domus** *(optional)*: `domus config init` / `config set`. Purely
+   informational user config; every key already has a default.
+3. **domus**: `domus init` runs the project wizard: **Your project** → **hosting
+   model** → **Identity and network** → **Service hostnames** → **Outbound
+   mail** → **Family accounts** → **Backups** → **Remote server** →
+   review. Nothing is written until you accept the review.
+4. **domus**: `domus env generate --all`, run **before** setup (see
+   [The ordering dependencies](#the-ordering-dependencies)).
+5. **You**: [Git hygiene](/docs/how-to/start-a-project/). Make the repo
+   private; commit `project.yaml`, the generated `deploy/`, and
+   `secrets.<env>.enc.yaml`; **never `.sops/`**; push.
+6. **domus**: `domus deploy setup -e <env>` generates the age key and
+   the `.sops.yaml` rule and seeds the encrypted vault. Nearly every
+   value is randomly minted.
+7. **You**: [**Back up the age keys!**](/docs/how-to/back-up-your-keys/).
+8. **domus**: `domus secrets edit -e <env>` to fill the only user-minted
+   secrets (`DESEC_TOKEN`, `SMTP_PASSWORD`, and the `B2_ACCOUNT_ID` /
+   `B2_ACCOUNT_KEY` pair), behind its plaintext-exposure confirmation.
+9. **domus**: re-audit with `domus secrets check` (onboarding runs
+   check → edit → re-audit for you).
+
+## Host preparation
+
+1. **You**: [Write `~/.ssh/config`](/docs/how-to/prepare-ssh/#configure-sshconfig),
+   adding the `ControlMaster` block for each `remote_host`. Connection
+   multiplexing is required for reasonable deploy speed.
+2. **You**: [Verify root SSH on port 22](/docs/how-to/prepare-ssh/#verify-root-ssh)
+   to the fresh box. Both provisioning playbooks assume it on their
+   first run.
+3. **domus**: `domus provision vps|homelab --bootstrap` shows the plan
+   (surfacing the root-SSH prerequisite), waits for your confirmation,
+   then runs Ansible: hardening, admin user, Docker, SOPS/age. The VPS
+   run moves SSH to a custom port; the homelab run adds the NFS mount.
+4. **You**: [Finish VPS provisioning by hand](/docs/how-to/provision-a-host/#after-provisioning).
+   Log in as `cloud-admin` on the new port, update `~/.ssh/config`
+   **and** `remote_port`, then run `domus env generate -e prod`.
+5. **You** *(optional)*: `docker network create <slug>-edge` on every
+   host that will route external stacks, **before** the first
+   `deploy up`.
+
+## Pre-first-deploy proofs
+
+Everything here is manual, and certificate issuance depends on every
+
+1. **You**: Proofs, one branch only ([how-to](/docs/how-to/deploy-an-environment/#before-the-first-deploy)):
+   - *(prod)* Point `A`/`AAAA` records for the apex **and every service
+     subdomain** at the VPS IP; verify with `dig` and `curl -I`; confirm
+     80/443 are reachable. HTTP-01 validation can only succeed once
+     these records resolve, which is why this precedes the first deploy.
+   - *(homelab)* Confirm the deSEC delegation is live (`dig NS`), put
+     `DESEC_TOKEN` in the vault, and make LAN DNS answer `*.<domain>`
+     with the box's private IP. DNS-01 issuance depends on the live
+     delegation and the token's `_acme-challenge` writes.
+2. **domus**: `domus onboard`. Onboarding confirms the config, project,
+   generation, key, and secrets rows before you bring the stack up. It
+   checks the branch above; it cannot do it for you.
+3. **domus** *(recommended)*: [Try `dev` first](/docs/tutorials/getting-started/)
+   with `domus deploy up -e dev`. Trusting Caddy's `tls internal` root CA on
+   each client and adding the `.dev.home` hosts entries is on **You**:
+   Authelia hard-rejects HTTP, so there is no plain-HTTP path to test.
+
+## Deploy and first startup
+
+1. **domus**: `domus deploy up -e <env>` runs rsync + decrypt-locally +
+   `compose up` over SSH, behind the protected-environment confirmation
+   (`--yes` during onboarding never skips this confirmation). The
+   server never holds the age key.
+2. **domus**: verify with `domus deploy health` / `logs`, and
+   `curl -I https://auth|calendar|photos|drive.<domain>`. First
+   certificate issuance can take a few minutes; failure modes are in
+   [Troubleshooting](/docs/how-to/troubleshoot/).
+3. **domus**: `domus deploy bootstrap -e <env>` confirms, then runs each
+   automatable, create-if-not-exists step: the **lldap-admin** seed,
+   **seafile-restart**, **photos-admin** (asks the admin password once,
+   stores it nowhere), and **backup-init** (`restic init`).
+
+## The first-startup table
+
+These are the bootstrap registry's guidance rows: steps the probe can
+*verify* but not perform. They form the final stage of onboarding, which
+shows this table and later confirms some rows, but performs none of
+them. Every one is yours to do by hand.
+
+1. [Confirm the SSO portal](/docs/how-to/bootstrap-apps/#identity):
+   sign in at `auth.<domain>` *after* the seed, and register a **passkey
+   or TOTP for at least one account before adding the family** (prod
+   enforces 2FA and 12-character passwords).
+2. [Seafile admin](/docs/how-to/bootstrap-apps/#applications): sign in
+   with `SEAFILE_ADMIN_EMAIL` and its matching password, create the
+   first team library, and **change the admin password immediately**.
+3. [AFFiNE](/docs/how-to/bootstrap-apps/#applications): create the
+   first admin (it cannot be pre-seeded), then paste the OIDC Client ID
+   (`affine`) and `AFFINE_OIDC_SECRET` under Admin → Settings → OAuth.
+   This is one-time and, by the app's design, invisible to the
+   environment. Create the shared workspace.
+4. [Firefly III](/docs/how-to/bootstrap-apps/#applications): run its
+   setup wizard; the app key is `FIREFLY_APP_KEY`. Connect your first
+   bank feed or CSV.
+5. [KitchenOwl](/docs/how-to/bootstrap-apps/#applications): the first
+   OIDC sign-in silently creates the account; create the household and
+   invite the family by link or QR.
+6. [Prove sync the hard way](/docs/how-to/bootstrap-apps/#proofs): put
+   one calendar and one contact through a CalDAV/CardDAV round-trip and
+   **confirm it on a second device**.
+7. [Prove outbound mail](/docs/how-to/bootstrap-apps/#proofs): trigger a
+   password-reset from the portal and check the inbox and spam (on dev,
+   the Mailpit UI).
+8. [Prove one restore](/docs/how-to/bootstrap-apps/#proofs):
+   `domus restore verify --from <env>` into dev's disposable volumes,
+   inspect, then `restore verify destroy`. A backup that was never
+   restored proves nothing.
+9. [Observability](/docs/how-to/bootstrap-apps/#proofs):
+   `domus deploy otel up -e <env>`, tunnel to Grafana, log in with
+   `GRAFANA_ADMIN_*`, and confirm the Prometheus and Loki datasources
+   answer.
+
+## Family rollout and day-2 obligations
+
+With a live stack behind you, everything from here is yours to own.
+
+1. [Invite the family](/docs/how-to/invite-your-family/): hand out
+   temporary passwords out of band; everyone signs in, changes theirs,
+   and registers 2FA. For later users: `lldap.users` → generate → deploy
+   → `bootstrap --step lldap-admin`.
+2. [Connect devices](/docs/how-to/connect-devices/): the Immich, Seafile,
+   AFFiNE, and KitchenOwl apps, plus the DAVx5 / Apple / Thunderbird
+   endpoints. On self-signed dev, Seafile desktop needs
+   `--ignore-certificate-errors`; off-LAN devices get their WireGuard
+   profiles.
+3. [Keep it running](/docs/how-to/keep-it-running/). These are standing
+   duties on a cadence, not one-time steps:
+   - Run the first `domus backup run`, then schedule verifications, and
+     keep checking disk and logs.
+   - Re-prove restores regularly and keep out-of-band key backups fresh.
+   - Rotate the SMTP, B2, and age-equivalent secrets after any exposure.
+   - Read [Recovery Cases A/B/C](/docs/how-to/recover-a-lost-age-key/)
+     and the [restic password paths](/docs/how-to/recover-a-lost-restic-password/)
+     before you ever need them.
+   - After image bumps: generate → `deploy up`. After a new CLI binary:
+     `domus upgrade`.
+   - Ergonomic: `domus env activate <env>` per checkout.
+
+## The ordering dependencies
+
+These dependencies are implicit in the code and never spelled out by any
+single command. Each arrow means the same thing: doing the later step
+first either **fails** or **silently corrupts** the earlier one.
+
+{{< mermaid >}}
+```mermaid
+flowchart LR
+    A[env generate] --> B[deploy setup]
+    B --> C[secrets edit]
+    C --> D[deploy up]
+    P[provision] --> D
+    DNS[DNS / delegation] --> D
+    D --> E[deploy bootstrap]
+    E --> F[user first-startup table]
+    F --> G[family rollout]
+```
+{{< /mermaid >}}
+
+| Rule | Why |
+| ---- | --- |
+| `env generate` → `deploy setup` | setup copies `dev`'s generated `.env` onto the hosting env and errors without it |
+| Root SSH on port 22 **before** `provision --bootstrap` | the playbooks' first-run assumption |
+| Post-provision SSH port change **before** the next deploy | every remote command uses `remote_port` + `~/.ssh/config` |
+| `DESEC_TOKEN` + delegation **before** the first homelab deploy | DNS-01 issuance and the `_acme-challenge` writes |
+| DNS records **before** the first prod deploy | HTTP-01 validation connects to wherever the records point |
+| Edge network **before** first `deploy up` on that host | external stacks must resolve over `<slug>-edge` |
+| LLDAP seed **before** first SSO sign-in | accounts come from the directory; the portal has nothing to check against yet |
+| `backup-init` (restic init) **before** `backup run` | there is no repository to write snapshots into until it exists |
+
+## Other manual steps and recommended reading
+
+1. [Domain registration](/docs/how-to/prepare-a-domain/)
+2. [The full deSEC account/zone/delegation/token flow, with propagation timing](/docs/how-to/set-up-desec/)
+3. [`ssh-keygen` + copying the pubkey to root](/docs/how-to/prepare-ssh/)
+4. [Editing `~/.ssh/config`, both before and after provisioning](/docs/how-to/prepare-ssh/)
+5. [Building the WireGuard + router DNS stack](/docs/how-to/prepare-homelab-network/)
+6. [App passwords and 2FA quirks](/docs/how-to/prepare-smtp/#app-passwords-and-2fa-quirks)
+7. [SPF/DKIM for mail deliverability](/docs/how-to/prepare-smtp/#deliverability-spf-dkim-and-a-little-dmarc)
+8. [The out-of-band key-backup habit (age keys, restic password, B2 credentials)](/docs/how-to/back-up-your-keys/)
+
+Continue with the
+[Getting Started tutorial](/docs/tutorials/getting-started/), or skip
+ahead to [First Production Deploy](/docs/tutorials/first-production-deploy/).

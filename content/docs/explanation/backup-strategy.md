@@ -43,7 +43,7 @@ anyone reading your bucket never see plaintext. This means:
   Save and protect your restic password. If it's lost, treat the
   snapshots as gone and start a fresh repository (`restic init`, new
   `RESTIC_PASSWORD`), per
-  [recover a lost key](/docs/how-to/recover-a-lost-key/).
+  [recover a lost restic password](/docs/how-to/recover-a-lost-restic-password/).
 
 The potential for data loss explains why
 [out-of-band backup](/docs/how-to/back-up-your-keys/) insists on
@@ -82,12 +82,12 @@ pruning, but some steps can't be fully automated:
 
 1. **First-time initialization**: a repository must exist before the first
    snapshot, so `backup-init` (`restic init`) has to run before the first
-   `backup run`. [Onboarding manages the heavy lifting](/docs/explanation/onboarding-journey/).
+   `backup run`. [The onboarding journey](/docs/explanation/onboarding-journey/) places this step in the sequence.
 2. **Periodic proof**: a monthly `restore verify --from <homelab/prod>`
    can help spot snapshot problems before they hurt
    ([keep it running](/docs/how-to/keep-it-running/)).
 3. **Key safeguarding**: look after your
-   `RESTIC_PASSWORD` ([or recover a lost key](/docs/how-to/recover-a-lost-key/)).
+   `RESTIC_PASSWORD` ([or recover it](/docs/how-to/recover-a-lost-restic-password/)).
 
 More on operating backups: [Run backups](/docs/how-to/run-backups/) and
 [Restore data](/docs/how-to/restore-data/).
