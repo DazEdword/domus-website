@@ -11,7 +11,7 @@
 # Test binary, built with `go test -c`
 *.test
 
-# Code coverage profiles and other test artifacts
+# Code coverage profiles and other code artifacts
 *.out
 coverage.*
 !coverage.go
@@ -31,3 +31,11 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Hugo
+/public/
+/resources/
+.hugo_build.lock
+hugo.exe
+hugo.linux
+hugo.darwin
