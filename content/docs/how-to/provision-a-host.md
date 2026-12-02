@@ -52,7 +52,7 @@ omit it and operate on the configured port:
 domus provision vps
 ```
 
-### What the playbook does
+### What the VPS playbook does
 
 Full public-internet hardening: system updates; admin user creation (disables root login);
 SSH hardened to key-only and **moved to a custom port**; UFW (80, 443,
@@ -103,7 +103,7 @@ touching the box. Subsequent runs omit it:
 domus provision homelab
 ```
 
-### What the playbook does
+### What the homelab playbook does
 
 Deliberately lighter: the box is behind your NAT, so the playbook
 omits UFW, Fail2Ban, ClamAV, and the SSH port move. It does: system

@@ -88,7 +88,8 @@ covers.
 - `dev` first, always: it costs nothing and
   [exercises all the SSO/TLS behavior](/docs/tutorials/getting-started/)
   without touching the hosting environment.
-- B2 buckets: plan **one per environment** either way
+- B2: one bucket either way, named for the environment you picked
+  (dev never needs one); never share a bucket across environments
   ([prepare B2](/docs/how-to/prepare-backblaze-b2/)).
 - Secrets, age keys, and the bootstrap flow are identical in shape;
   only `tls` mode, auth posture, and the playbook differ
