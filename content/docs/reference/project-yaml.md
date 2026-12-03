@@ -85,7 +85,7 @@ seeded by the `lldap-admin` bootstrap step. Growing the roster later is
 
 ### Backups
 
-`restic.enabled` and `restic.repository` (e.g. `b2:example-family-cloud`;
+`restic.enabled` and `restic.repository` (e.g. `b2:example-domus-backups`;
 a `b2:` URL makes the B2 credential keys required), plus
 `backup.daily_schedule` / `backup.weekly_schedule` (cron, in
 `app_timezone`) and `backup.local_copy` (homelab: mirror each snapshot to

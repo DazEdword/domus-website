@@ -126,7 +126,7 @@ Proof: connect, then `dig +short auth.yourdomain.com` returns
 ## 4. Optional: NFS share for the local backup copy
 
 `backup.local_copy` mirrors each snapshot to a mounted disk
-(`local_backup_mount`, e.g. `/media/backups/cloud`). The homelab
+(`local_backup_mount`, e.g. `/media/backups/domus`). The homelab
 playbook will wire the **fstab entry and mount** for you
 ([what the playbook does](/docs/how-to/provision-a-host/#what-the-homelab-playbook-does)),
 but it cannot export the share. On the NAS/box that hosts it:
