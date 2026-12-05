@@ -34,7 +34,7 @@ Help renders through the CLI's own styled output; add `--plain` for ANSI-free te
 | Environment selection | `-e, --env <name>` (default `dev`); falls back to the project's activated default (`domus env activate`) |
 | Output | Styled (lipgloss) by default; `--plain` for ANSI-free, script-friendly text; `--theme light\|dark\|auto` |
 | Execution location | Remote environments deploy over SSH; `--local` forces local execution |
-| User config | `--config <path>`; default `$XDG_CONFIG_HOME/domus/config.yaml` (see `domus config`) |
+| User config | `--config <path>`; default `~/.config/domus/config.yaml` (macOS: `~/Library/Application Support/domus/config.yaml`) (see `domus config`) |
 
 ## Top-level commands
 
@@ -118,9 +118,14 @@ domus secrets decrypt -e prod             # print decrypted values to stdout
 domus secrets encrypt -e prod             # create-only bootstrap of the vault (refuses to overwrite)
 domus secrets check -e prod               # audit which required secrets are set — read-only, never prints values
 domus secrets check -e prod --strict      # additionally exit non-zero when any required secret is unset
+domus secrets backup --all                # bundle age keys + vault copies + backup creds, print the safekeeping routine
+domus secrets backup --all -o - | age -r <personal-key> -o keys.tar.gz.age   # pipe to age, nothing touches disk
 ```
 
-All values live in `deploy/env/secrets.<env>.enc.yaml` (SOPS + age). Losing the age key at `.sops/<env>/keys.txt` is unrecoverable. [Read this before you skip the backup](/docs/how-to/back-up-your-keys/). What each key means is in [Secrets vocabulary](/docs/reference/secrets/).
+`secrets backup` writes to `~/.config/domus/backups` by default (macOS:
+`~/Library/Application Support/domus/backups`) and
+refuses to place the plaintext bundle inside the repo; `--out <dir>`
+overrides. All values live in `deploy/env/secrets.<env>.enc.yaml` (SOPS + age). Losing the age key at `.sops/<env>/keys.txt` is unrecoverable. [Read this before you skip the backup](/docs/how-to/back-up-your-keys/). What each key means is in [Secrets vocabulary](/docs/reference/secrets/).
 
 ## `domus backup` / `domus restore`
 
@@ -156,8 +161,10 @@ A handful of variables are read **directly**, by design. They belong to other to
 | `SOPS_AGE_KEY_FILE` | secrets + env loader | Standard SOPS variable; the `sops` binary honors the same name |
 | `EDITOR` / `VISUAL` | secrets + config editors | The universal "which editor?" convention |
 | `NO_COLOR` | output renderer | Cross-tool standard honored by hundreds of CLIs |
-| `XDG_CONFIG_HOME` | config loading | OS-defined location for user config |
 
 The rule of thumb: Domus's own knobs use `DOMUS_*`; variables owned by
 SOPS, the terminal, or the OS are read as-is, so the CLI stays
-compatible with the ecosystem around it.
+compatible with the ecosystem around it. The user config location is not
+one of them: it is the OS-standard home from Go's `os.UserConfigDir`
+(`~/.config` on Linux, `~/Library/Application Support` on macOS), with
+`--config` as the per-invocation override.

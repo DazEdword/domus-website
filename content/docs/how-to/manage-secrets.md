@@ -21,6 +21,7 @@ covers the loop: fill → audit → rotate → keep the audit clean.
 domus secrets edit -e prod        # decrypt → $EDITOR → re-encrypt on save
 domus secrets check -e prod       # audit: which required keys are set? (never prints values)
 domus secrets decrypt -e prod     # print plaintext (asked first — see below)
+domus secrets backup --all        # bundle keys + vault copies + backup creds, for storing off-band
 ```
 
 Full flags in the [CLI reference](/docs/reference/cli/#domus-secrets).
@@ -29,7 +30,9 @@ configuration*: `DESEC_TOKEN` appears only with `tls: desec`,
 `SMTP_PASSWORD` only with a real relay, `B2_*` only with a `b2:`
 repository URL. Renaming an environment never changes what's required:
 the config knobs decide. Unset rows carry guidance for where to mint
-the value.
+the value. `secrets backup` runs that same audit while bundling, so
+half-bootstrapped environments still get rescued and their gaps get
+named: [Back up your keys](/docs/how-to/back-up-your-keys/).
 
 ## Fill the human-minted keys
 
