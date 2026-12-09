@@ -2,7 +2,7 @@
 title: "Your family data, on your own terms."
 description: "Your family data, on your own terms."
 heroCaption: "Domus Cloud"
-heroLead: "Domus Cloud gives you private, resilient infrastructure for your home. Self-host your photos, files, calendar, wiki and more, securely and privately."
+heroLead: "Domus Cloud gives you private infrastructure for your own cloud. Self-host your photos, files, calendar, wiki and more, securely and privately. Free and open source, forever."
 heroButtons:
   - label: "Get started"
     url: "/docs/tutorials/getting-started/"
@@ -15,11 +15,11 @@ heroButtons:
     github: "DazEdword/domus"
 ---
 
-## One platform. Your services, your hardware, your rules.
+## One platform. Your services, your hardware, your rules
 
 {{< feature-grid columns="4" >}}
 {{< feature icon="image" title="Photos" >}}
-Photo and video management from every phone, with on-device search,
+Photo and video management with on-device search,
 faces, and places. Powered by Immich.
 {{< /feature >}}
 {{< feature icon="file-lines" title="Files & Drive" >}}
@@ -59,10 +59,11 @@ Deploy to a home server behind your NAT with DNS-01 certificates and WireGuard, 
 ## How it works
 
 A Domus deployment is a single, fully-declarative stack: one server runs a
-Docker Compose stack, fronted by Caddy with automatic HTTPS, with every service
-behind an authentication portal. You manage it with `domus`, a CLI.
+Docker Compose stack. Caddy acts as a reverse proxy putting all services
+behind an authentication portal. You manage it with `domus`, a simple to use CLI.
 
-1. **Describe your environment once** in a single `project.yaml`: set up your domain, timezone, image tags, backup target. The CLI helps you onboard, and manages updates too.
+1. **Describe your environment once** in a single manifest, the `project.yaml`:
+set up your domain, timezone, and other configuration. The CLI helps you onboard, and manages updates too.
 2. **Deploy with one command**: `domus deploy up` pulls the images, wires up the services, and verifies they're healthy.
 3. **Point your devices at it**: access your services from any device: native apps for phones, desktops and laptops.
 
@@ -72,7 +73,7 @@ The full service topology is diagrammed on the
 ## Ready to run your own cloud?
 
 Head to the [Getting Started guide](/docs/tutorials/getting-started/) to get
-from empty folder to a working SSO-protected cloud in under fifteen
+from empty folder to a working SSO-protected demo cloud in under fifteen
 minutes (local dev deployment). The
 [first-production-deploy tutorial](/docs/tutorials/first-production-deploy/)
 guides you throughout the full journey, and the rest of the
