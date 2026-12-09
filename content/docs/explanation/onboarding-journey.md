@@ -104,7 +104,7 @@ The walk has no provisioning row: it neither runs `provision` nor probes the box
 and reality disagree after the port change, the next deploy fails on the connection — not on a
 checklist verdict.
 
-## Pre-first-deploy proofs
+## Pre-first-deploy checklist
 
 Everything here is **You**, and certificate issuance depends on it: a missing record is not a
 configuration error. Nothing surfaces it until the first `deploy up` runs the ACME order and
@@ -269,5 +269,6 @@ arrows, it is not one of them.
 8. [The out-of-band key-backup habit (age keys, restic password, B2 credentials)](/docs/how-to/back-up-your-keys/)
 
 Continue with the
-[Getting Started tutorial](/docs/tutorials/getting-started/), or skip
-ahead to [First Production Deploy](/docs/tutorials/first-production-deploy/).
+[Getting Started tutorial](/docs/tutorials/getting-started/), or follow
+the same journey by hand in
+[First Production Deploy](/docs/tutorials/first-production-deploy/).

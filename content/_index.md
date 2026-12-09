@@ -63,7 +63,7 @@ Docker Compose stack. Caddy acts as a reverse proxy putting all services
 behind an authentication portal. You manage it with `domus`, a simple to use CLI.
 
 1. **Describe your environment once** in a single manifest, the `project.yaml`:
-set up your domain, timezone, and other configuration. The CLI helps you onboard, and manages updates too.
+set up your domain, environments, timezone, and other configuration. The CLI guides you with `domus onboard`, and manages updates too.
 2. **Deploy with one command**: `domus deploy up` pulls the images, wires up the services, and verifies they're healthy.
 3. **Point your devices at it**: access your services from any device: native apps for phones, desktops and laptops.
 
@@ -72,10 +72,11 @@ The full service topology is diagrammed on the
 
 ## Ready to run your own cloud?
 
-Head to the [Getting Started guide](/docs/tutorials/getting-started/) to get
-from empty folder to a working SSO-protected demo cloud in under fifteen
-minutes (local dev deployment). The
-[first-production-deploy tutorial](/docs/tutorials/first-production-deploy/)
-guides you throughout the full journey, and the rest of the
-[documentation](/docs/) covers architecture, security, backups, and
-operations.
+**Assisted onboarding.** Head to the
+[Getting Started](/docs/tutorials/getting-started/): install the CLI, and use `domus init` and `domus onboard` to get from empty folder to a working local cloud in a few minutes.
+
+**Prefer to drive?** The
+[first-production-deploy tutorial](/docs/tutorials/first-production-deploy/) is the manual version of the onboarding journey.
+
+The rest of the [documentation](/docs/) covers architecture, security,
+backups, and operations.
