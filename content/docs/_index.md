@@ -14,7 +14,7 @@ as per the [Diátaxis framework](https://diataxis.fr/):
 Guided lessons you follow end to end with the purpose of leaning; they end with something working.
 
 1. **[Getting Started](/docs/tutorials/getting-started/)**. Your first local working stack in ~15 minutes.
-2. **[First Production Deploy](/docs/tutorials/first-production-deploy/)**. The complete journey to get you to your live family cloud in prod.
+2. **[First Production Deploy](/docs/tutorials/first-production-deploy/)**. A more manual alternative to `domus onboard`.
 
 ## [How-to Guides](/docs/how-to/)
 

@@ -9,22 +9,21 @@ showTableOfContents: true
 showBreadcrumbs: true
 ---
 
-This lesson is the ordered sequence that gets a real family cloud
-live. Every phase has a how-to guide with the copy-paste detail; this
-page keeps you doing the phases in the order that works. The reasoning
-for that order lives in
-[The onboarding journey](/docs/explanation/onboarding-journey/), and
-the onboarding walk (`domus onboard`, introduced in Getting Started)
-can drive most of the automated stages for you. The verbs are spelled
-out here so you know what the walk is doing on your behalf.
+This page is the full manual sequence that gets a real family cloud
+live. Most of it can be driven for you instead: `domus onboard` walks
+the journey, completes every automated stage, and stops with
+instructions at each step requiring your input. Read this page to know what the walk
+does on your behalf, or to drive every command yourself. Every phase
+has a how-to guide with the copy-paste detail; this page keeps you
+doing the phases in the order that works. The reasoning for that order
+lives in [The onboarding journey](/docs/explanation/onboarding-journey/).
 
 VPS steps are plain, homelab substitutions are marked 🏠. If you
 haven't decided yet, read
 [Choose your hosting model](/docs/how-to/choose-hosting/) first.
 
 > {{< icon "circle-info" >}} Do this lesson **after** completing
-> [Getting Started](/docs/tutorials/getting-started/): a dev run of
-> the stack is the cheap rehearsal that keeps this one boring.
+> [Getting Started](/docs/tutorials/getting-started/).
 
 ## Before you start
 

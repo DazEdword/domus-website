@@ -138,9 +138,7 @@ your laptop.
 
 ## Next steps
 
-- **[First Production Deploy](/docs/tutorials/first-production-deploy/)**:
-  the full journey, with domain, accounts, host, certificates, backups,
-  and family.
+- Continue to your guided production deployment (`prod` or `homelab`) via `domus onboard`, or [do it manually](/docs/tutorials/first-production-deploy/) if so you prefer.
 - [The onboarding journey](/docs/explanation/onboarding-journey/): what
   the walk automates, what stays human, and why.
 - [Architecture](/docs/explanation/architecture/) for the moving parts,
