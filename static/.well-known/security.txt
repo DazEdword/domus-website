@@ -1,0 +1,4 @@
+Contact: https://github.com/DazEdword/domus/security
+Preferred-Languages: en
+Canonical: https://domuscloud.cc/.well-known/security.txt
+Expires: 2027-12-31T00:00:00.000Z

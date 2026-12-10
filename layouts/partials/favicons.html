@@ -1,0 +1,11 @@
+{{/*
+  Favicon overrides for Blowfish (see themes/blowfish/layouts/partials/head.html).
+  The presence of this partial replaces the theme's default icon links.
+  Assets live in static/ with stable root URLs so convention-based fetches
+  (/favicon.ico, /apple-touch-icon.png, manifest) keep working.
+  Note: `.` is .Site here (rendered via partialCached from head.html).
+*/}}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="alternate icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48" type="image/x-icon">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
