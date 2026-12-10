@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Keep in sync with HUGO_VERSION in netlify.toml and the Blowfish
+      # compatibility range (see README "Prerequisites").
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.167.0'
+          extended: true
+
+      - name: Build
+        run: hugo --gc --minify
+        env:
+          HUGO_ENV: production
+
+      # Offline check of the rendered site: page existence and anchor
+      # fragments for every href in the built HTML (menus, aliases,
+      # shortcodes included). Network URLs are skipped by --offline.
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline
+            --no-progress
+            --include-fragments
+            --index-files index.html
+            --root-dir public
+            --no-ignore
+            public
+          fail: true
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: TruffleHog (verified secrets only)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified --fail

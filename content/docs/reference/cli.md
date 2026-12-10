@@ -36,6 +36,28 @@ Help renders through the CLI's own styled output; add `--plain` for ANSI-free te
 | Execution location | Remote environments deploy over SSH; `--local` forces local execution |
 | User config | `--config <path>`; default `~/.config/domus/config.yaml` (macOS: `~/Library/Application Support/domus/config.yaml`) (see `domus config`) |
 
+## Confirmations and automation flags
+
+Two automation flags exist, on different surfaces; they are not interchangeable:
+
+| Flag | Applies to | Semantics |
+| ---- | ---------- | --------- |
+| `--yes` | `domus onboard` / `domus deploy bootstrap` | Accepts **proposed automatable steps**, but never skips a confirmation gate: the confirmations stay interactive. |
+| `--force` (`-y`) | Individual verbs | Skips that verb's confirmation **deliberately** — the escape hatch for scripted automation. |
+
+The CLI confirms before damage or exposure ([what "protected" means](/docs/reference/environments/#what-protected-means)):
+
+| Gate | Where it fires |
+| ---- | -------------- |
+| Protected-environment confirmation | `deploy up`, `deploy down`, `deploy restart`, `deploy bootstrap`, `secrets edit`, `secrets decrypt` on `prod` and `homelab` |
+| Plaintext-exposure confirmation | Before vault values are decrypted and printed |
+| Typed-word confirmation | `deploy destroy` and `domus restore`, in **every** environment including dev — the volumes do not undelete |
+
+For scripts and CI: `domus secrets check -e prod` is read-only, never prints
+values, and exits non-zero with `--strict` when a required secret is unset.
+In a non-interactive terminal `domus onboard` degrades to the plain checklist
+rather than answering prompts for you.
+
 ## Top-level commands
 
 ```bash
