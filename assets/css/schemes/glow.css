@@ -32,9 +32,9 @@
   --color-secondary-900: 13, 46, 40;
 
   /* Mode-stable accents (never re-assigned per appearance) */
-  --glow-cyan: 102, 255, 255;  /* #66FFFF */
-  --glow-mint: 244, 255, 232;  /* #F4FFE8 */
-  --glow-teal: 18, 132, 127;   /* #12847F */
+  --glow-cyan: 102, 255, 255; /* #66FFFF */
+  --glow-mint: 244, 255, 232; /* #F4FFE8 */
+  --glow-teal: 18, 132, 127;  /* #12847F */
 }
 
 /* --- Dark mode --- */
@@ -92,20 +92,18 @@ html:not(.dark) a.not-prose.bg-primary-600:hover {
   color: rgb(var(--color-neutral-800));
 }
 
-/* Hover accents: the theme's text/border primary hovers (300–600) are
-   near-white pastels on white — remap them to the readable glow teal.
-   bf-icon-color-hover is covered separately: its @apply compiles into
-   its own rule, not a hover:text-primary-600 utility class. */
-html:not(.dark) .hover\:text-primary-500:hover,
-html:not(.dark) .hover\:text-primary-400:hover,
-html:not(.dark) .hover\:text-primary-600:hover,
-html:not(.dark) .bf-icon-color-hover:hover {
+/* Hover accents: the theme's light-mode primary text hovers (400–600) and
+   border hovers (300–400) are near-white pastels on white — remap them to
+   the readable glow teal. The 700 shades are deliberately skipped: already
+   dark enough to read. bf-icon/bf-border-color-hover are listed because
+   their @apply compiles into its own rule, not a hover:* utility class. */
+html:not(.dark) :is(.hover\:text-primary-400, .hover\:text-primary-500,
+  .hover\:text-primary-600, .bf-icon-color-hover):hover {
   color: rgb(var(--glow-teal));
 }
 
-html:not(.dark) .hover\:border-primary-400:hover,
-html:not(.dark) .hover\:border-primary-300:hover,
-html:not(.dark) .bf-border-color-hover:hover {
+html:not(.dark) :is(.hover\:border-primary-300, .hover\:border-primary-400,
+  .bf-border-color-hover):hover {
   border-color: rgb(var(--glow-teal));
 }
 
