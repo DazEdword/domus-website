@@ -46,13 +46,17 @@ jobs:
           fail: true
 
   secrets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      name: Trufflehog secrets scan
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout code
+          uses: actions/checkout@v6
+          with:
+            fetch-depth: 0
 
-      - name: TruffleHog (verified secrets only)
-        uses: trufflesecurity/trufflehog@main
-        with:
-          extra_args: --only-verified --fail
+        - name: Run TruffleHog
+          uses: trufflesecurity/trufflehog@v3.95.3
+          with:
+            base: ${{ github.event.pull_request.base.sha }}
+            head: ${{ github.event.pull_request.head.sha }}
+            extra_args: --only-verified
