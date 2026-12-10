@@ -5,6 +5,9 @@ draft: false
 summary: "Learn about the Domus Cloud project."
 ---
 
+{{< figure src="/images/branding/light-mode-domus-cloud-main-logo.svg" alt="Domus Cloud logo" nozoom="true" figureClass="flex justify-center dark:hidden" class="h-auto w-full" >}}
+{{< figure src="/images/branding/dark-mode-domus-cloud-main-logo.svg" alt="Domus Cloud logo" nozoom="true" figureClass="flex justify-center hidden dark:flex" class="h-auto w-full" >}}
+
 Domus Cloud is a platform for self-hosters wanting to use Google-like services
 without depending on public cloud providers. It started from a simple
 frustration: the most personal data a family has (our photos, calendar,
