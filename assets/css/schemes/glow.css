@@ -92,6 +92,23 @@ html:not(.dark) a.not-prose.bg-primary-600:hover {
   color: rgb(var(--color-neutral-800));
 }
 
+/* Hover accents: the theme's text/border primary hovers (300–600) are
+   near-white pastels on white — remap them to the readable glow teal.
+   bf-icon-color-hover is covered separately: its @apply compiles into
+   its own rule, not a hover:text-primary-600 utility class. */
+html:not(.dark) .hover\:text-primary-500:hover,
+html:not(.dark) .hover\:text-primary-400:hover,
+html:not(.dark) .hover\:text-primary-600:hover,
+html:not(.dark) .bf-icon-color-hover:hover {
+  color: rgb(var(--glow-teal));
+}
+
+html:not(.dark) .hover\:border-primary-400:hover,
+html:not(.dark) .hover\:border-primary-300:hover,
+html:not(.dark) .bf-border-color-hover:hover {
+  border-color: rgb(var(--glow-teal));
+}
+
 /* Headings, links and bullets */
 html:not(.dark) .prose {
   --tw-prose-headings: rgb(var(--color-neutral-600));
