@@ -1,0 +1,119 @@
+:root {
+  --color-neutral: 255, 255, 255;
+  --color-neutral-50: 255, 255, 255;
+  --color-neutral-100: 226, 244, 238;
+  --color-neutral-200: 186, 213, 208;
+  --color-neutral-300: 143, 180, 178;
+  --color-neutral-400: 101, 143, 145;
+  --color-neutral-500: 74, 112, 118;
+  --color-neutral-600: 43, 89, 102;
+  --color-neutral-700: 35, 70, 79;
+  --color-neutral-800: 0, 51, 51;
+  --color-neutral-900: 41, 42, 43;
+  --color-primary-50: 255, 255, 255;
+  --color-primary-100: 230, 255, 252;
+  --color-primary-200: 216, 255, 240;
+  --color-primary-300: 158, 255, 255;
+  --color-primary-400: 102, 255, 255;
+  --color-primary-500: 17, 209, 209;
+  --color-primary-600: 8, 168, 168;
+  --color-primary-700: 11, 135, 135;
+  --color-primary-800: 8, 99, 99;
+  --color-primary-900: 0, 51, 51;
+  --color-secondary-50: 255, 255, 255;
+  --color-secondary-100: 224, 250, 243;
+  --color-secondary-200: 175, 236, 220;
+  --color-secondary-300: 120, 215, 197;
+  --color-secondary-400: 86, 190, 168;
+  --color-secondary-500: 62, 161, 141;
+  --color-secondary-600: 45, 130, 113;
+  --color-secondary-700: 34, 102, 89;
+  --color-secondary-800: 23, 74, 64;
+  --color-secondary-900: 13, 46, 40;
+
+  /* Mode-stable accents (never re-assigned per appearance) */
+  --glow-cyan: 102, 255, 255; /* #66FFFF */
+  --glow-mint: 244, 255, 232; /* #F4FFE8 */
+  --glow-teal: 18, 132, 127;  /* #12847F */
+}
+
+/* --- Dark mode --- */
+
+/* Dim the icon glow; all icon hover/accent states run through this */
+html.dark {
+  --color-primary-400: var(--color-secondary-300);
+}
+
+/* Headings and links */
+html.dark .dark\:text-neutral {
+  color: rgb(var(--glow-mint));
+}
+
+html.dark .prose {
+  --tw-prose-invert-headings: rgb(var(--glow-mint));
+  --tw-prose-invert-links: rgb(var(--glow-mint));
+  --tw-prose-invert-bullets: rgb(var(--glow-cyan));
+}
+
+/* Card icon chips (span-scoped, leaves the "read more" <a> alone) */
+html.dark span.dark\:text-primary-400 {
+  color: rgb(var(--color-neutral-600));
+}
+
+/* Card body text (p/ul/li: typography sets paragraph colors directly) */
+html.dark div.mt-2.dark\:text-neutral-400,
+html.dark div.mt-2.dark\:text-neutral-400 :is(p, ul, ol, li) {
+  color: rgb(var(--glow-cyan));
+}
+
+/* Primary CTA hover (Get started, Star on GitHub) */
+html.dark a.hover\:bg-primary-500:hover {
+  background-color: rgb(var(--color-secondary-300));
+  color: rgb(var(--color-neutral-800));
+}
+
+/* Outline CTA hover — the theme never changes its stroke in dark mode */
+html.dark a.not-prose.dark\:border-neutral-700:hover {
+  border-color: rgb(var(--glow-cyan));
+  color: rgb(var(--glow-cyan));
+}
+
+/* --- Light mode --- */
+
+/* Primary CTA: deep-teal surface, cyan text; inverts on hover.
+   a.not-prose: scopes to CTAs, excluding pagination/shortcodes */
+html:not(.dark) a.not-prose.bg-primary-600 {
+  background-color: rgb(var(--color-neutral-800));
+  color: rgb(var(--glow-cyan));
+}
+
+html:not(.dark) a.not-prose.bg-primary-600:hover {
+  background-color: rgb(var(--glow-cyan));
+  color: rgb(var(--color-neutral-800));
+}
+
+/* Hover accents: the theme's light-mode primary text hovers (400–600) and
+   border hovers (300–400) are near-white pastels on white — remap them to
+   the readable glow teal. The 700 shades are deliberately skipped: already
+   dark enough to read. bf-icon/bf-border-color-hover are listed because
+   their @apply compiles into its own rule, not a hover:* utility class. */
+html:not(.dark) :is(.hover\:text-primary-400, .hover\:text-primary-500,
+  .hover\:text-primary-600, .bf-icon-color-hover):hover {
+  color: rgb(var(--glow-teal));
+}
+
+html:not(.dark) :is(.hover\:border-primary-300, .hover\:border-primary-400,
+  .bf-border-color-hover):hover {
+  border-color: rgb(var(--glow-teal));
+}
+
+/* Headings, links and bullets */
+html:not(.dark) .prose {
+  --tw-prose-headings: rgb(var(--color-neutral-600));
+  --tw-prose-links: rgb(var(--color-neutral-600));
+  --tw-prose-bullets: rgb(var(--glow-teal));
+}
+
+html:not(.dark) .text-primary-600 {
+  color: rgb(var(--color-neutral-600));
+}
