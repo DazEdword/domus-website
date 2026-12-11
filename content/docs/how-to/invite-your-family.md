@@ -64,7 +64,9 @@ Immich, Seafile, KitchenOwl invites, calendar accounts. See
 ## Password resets
 
 Once SMTP is real, members can reset their own passwords by email from
-the portal; until then, admin resets happen in the LLDAP UI. This is
+the portal; until then, admin resets happen in the LLDAP UI (the full
+password model, including the service `admin` account, is in
+[manage users](/docs/how-to/manage-users/)). This is
 also the proof that outbound mail works end to end: trigger one reset
 per member during rollout
 ([smtp-proof](/docs/how-to/bootstrap-apps/#proofs)).
