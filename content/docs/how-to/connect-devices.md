@@ -59,7 +59,7 @@ One pair of addresses works on every platform:
 {{< /tabs >}}
 
 Then prove it the hard way: one calendar, one contact, confirmed on a
-second device ([the bootstrap proof rows](/docs/how-to/bootstrap-apps/#proofs)).
+second device ([the sign-off proof rows](/docs/how-to/sign-off-the-stack/#proofs)).
 
 ## Photos (Immich mobile apps)
 
@@ -102,7 +102,7 @@ on-the-go access and offline copies of libraries.
 ## Wiki (AFFiNE desktop & mobile)
 
 After the one-time OIDC setup described in
-[bootstrap](/docs/how-to/bootstrap-apps/#applications):
+[sign-off](/docs/how-to/sign-off-the-stack/#applications):
 
 1. Download **AFFiNE Desktop** from [affine.pro/download](https://affine.pro/download)
    (or the mobile app)
@@ -116,7 +116,7 @@ After the one-time OIDC setup described in
    UI at `https://shopping.yourdomain.com`
 2. Sign in through SSO: the first sign-in silently creates the account
 3. The family is created once during
-   [first startup](/docs/how-to/bootstrap-apps/#applications); everyone
+   [first startup](/docs/how-to/sign-off-the-stack/#applications); everyone
    else joins from an **invite link or QR code** the family owner
    generates
 

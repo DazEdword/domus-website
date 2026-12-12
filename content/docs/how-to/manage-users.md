@@ -67,7 +67,7 @@ yet:
 1. **SMTP is live.** They click *forgot password* at
    `auth.<domain>`, follow the link, and choose their own password.
    Nothing secret needs exchanging. This is also the
-   [smtp-proof](/docs/how-to/bootstrap-apps/#proofs).
+   [smtp-proof](/docs/how-to/sign-off-the-stack/#proofs).
 2. **SMTP is not live**, or the person has no email. You write an
    initial password in the LLDAP UI over the tunnel, hand it out out
    of band, and they change it on first login. Step 2 of the

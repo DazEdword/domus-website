@@ -31,7 +31,8 @@ command can make for you.
 - [Manage secrets](/docs/how-to/manage-secrets/): what only a human can mint, editing, auditing, rotating
 - [Provision the host](/docs/how-to/provision-a-host/): rent the box, run the playbook, survive the port change
 - [Deploy an environment](/docs/how-to/deploy-an-environment/): pre-deploy proofs, first deploy, the update loop
-- [Finish first startup (bootstrap)](/docs/how-to/bootstrap-apps/): what `domus deploy bootstrap` automates and the human table it hands you
+- [Finish first startup (bootstrap)](/docs/how-to/bootstrap-apps/): what `domus deploy bootstrap` automates and how the checklist verifies it
+- [Sign off the stack](/docs/how-to/sign-off-the-stack/): the post-deployment instance administrator checklist
 - [Invite your family](/docs/how-to/invite-your-family/): temporary passwords, 2FA enrollment order, growing the roster
 - [Connect devices](/docs/how-to/connect-devices/): phones, laptops, calendar clients, WireGuard profiles
 

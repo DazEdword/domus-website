@@ -18,7 +18,7 @@ secure while it's still one person's project.
 ## Before anyone else: lock your own account
 
 1. Finish the `lldap-admin` seed and sign in at `auth.<domain>`;
-   see [the portal row](/docs/how-to/bootstrap-apps/#identity).
+   see [the portal row](/docs/how-to/sign-off-the-stack/#identity).
 2. **Register a passkey or TOTP for at least one account before adding
    the family.** On prod this stops being optional for everyone (2FA
    enforced, 12-char passwords), and the last thing you want is your
@@ -69,7 +69,7 @@ password model, including the service `admin` account, is in
 [manage users](/docs/how-to/manage-users/)). This is
 also the proof that outbound mail works end to end: trigger one reset
 per member during rollout
-([smtp-proof](/docs/how-to/bootstrap-apps/#proofs)).
+([smtp-proof](/docs/how-to/sign-off-the-stack/#proofs)).
 
 ## Removing access
 

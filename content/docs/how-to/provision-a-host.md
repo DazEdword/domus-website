@@ -17,6 +17,11 @@ Ansible tree per hosting environment
 with the inventory wired to your `remote_host` / `remote_user` /
 `remote_port`, `domus provision` runs it.
 
+`domus onboard` treats this as a journey stage of its own: the
+**provision** checks the host live (ssh dials, docker answers),
+offers the first-run playbook with its root-SSH warning when docker is
+missing, and keeps **deployment** blocked until the machine is ready.
+
 The two environments get their own playbook and their own steps. Pick
 your section below and follow it end to end; the closing sections
 apply to both.

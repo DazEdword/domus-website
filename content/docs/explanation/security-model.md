@@ -131,6 +131,6 @@ Three foundations exist only because you maintain them:
    design ([the habit](/docs/how-to/back-up-your-keys/)).
 2. **2FA enrollment before rollout.** The portal is only as strong as
    the first account's second factor
-   ([bootstrap table](/docs/how-to/bootstrap-apps/#identity)).
+   ([sign-off table](/docs/how-to/sign-off-the-stack/#identity)).
 3. **The restore proof.** Backup logs prove snapshots; only a restore
    proves recovery ([Cases A/B/C](/docs/how-to/recover-a-lost-age-key/)).
