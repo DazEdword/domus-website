@@ -14,6 +14,3 @@ What you'll find here:
 - **[Documentation](/docs/)**: from a [Getting Started](/docs/tutorials/getting-started/) to a full [CLI reference](/docs/reference/cli/).
 - **[Blog](/posts/)**: announcements and engineering notes.
 - **[About](/about/)**: the story and principles behind the project.
-
-Take a look, and if you run a Domus deployment (or are thinking about one)
-feedback and issues on [GitHub](https://github.com/DazEdword) are very welcome.
