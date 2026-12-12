@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/DazEdword/domus-website/compare/v0.1.0...v0.2.0) (2026-12-12)
+
+
+### Features
+
+* correct hero (better preview) ([#8](https://github.com/DazEdword/domus-website/issues/8)) ([1a17057](https://github.com/DazEdword/domus-website/commit/1a170570d9d770a9a4a2060b29d02bfcd33fb87f))
+* prerelease notice ([#6](https://github.com/DazEdword/domus-website/issues/6)) ([4b6dc95](https://github.com/DazEdword/domus-website/commit/4b6dc956005456fe83f9c12e2d783f0727b47661))
+
 ## [0.1.0](https://github.com/DazEdword/domus-website/compare/v0.0.1...v0.1.0) (2026-12-10)
 
 
