@@ -15,6 +15,10 @@ heroButtons:
     github: "DazEdword/domus"
 ---
 
+> [!warning] Pre-release
+> Domus Cloud is not available yet.
+> We're still preparing for our first public release. Things may change quickly, and links to the tools and repos may be broken. Stay tuned!
+
 ## One platform. Your services, your hardware, your rules
 
 {{< feature-grid columns="4" >}}

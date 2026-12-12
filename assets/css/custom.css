@@ -1,0 +1,23 @@
+/* Homepage pre-release notice: reuse Blowfish's built-in [!warning] admonition,
+   just amplified so it reads as a banner. See content/_index.md.
+   Scoped through the landing hero's `sm:text-center` prose column, which
+   wraps _index.md content, so docs admonitions keep their default look. */
+
+/* Keep the notice's icon/title/body block left-aligned inside the
+   centered hero column so it stays readable. */
+.sm\:text-center .admonition {
+  text-align: left;
+}
+
+/* Make the homepage warning read as a prominent banner. */
+.sm\:text-center .admonition[data-type="warning"] {
+  border-width: 2px;
+  border-left-width: 6px;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.35);
+  font-weight: 500;
+  margin-block: 0.75rem 2.5rem;
+}
+
+html.dark .sm\:text-center .admonition[data-type="warning"] {
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+}
