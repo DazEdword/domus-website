@@ -1,7 +1,6 @@
 ---
-title: "Domus Cloud"
+title: "Your family data, on your own terms."
 description: "Your family data, on your own terms."
-heroTitle: "Your family data, on your own terms."
 heroCaption: "Domus Cloud"
 heroLead: "Domus Cloud gives you private infrastructure for your own cloud. Self-host your photos, files, calendar, wiki and more, securely and privately. Free and open source, forever."
 heroButtons:
