@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/DazEdword/domus-website/compare/v0.2.1...v0.3.0) (2026-12-13)
+
+
+### Features
+
+* bootstrap and signoff docs ([#11](https://github.com/DazEdword/domus-website/issues/11)) ([b87e5d0](https://github.com/DazEdword/domus-website/commit/b87e5d0d0e342ca180a10f8c47e373a570d185a7))
+
 ## [0.2.1](https://github.com/DazEdword/domus-website/compare/v0.2.0...v0.2.1) (2026-12-12)
 
 
