@@ -20,6 +20,24 @@ domus deploy logs -e prod | grep -i error       # recent errors everywhere
 domus deploy logs <service> -e prod             # the one that's upset
 ```
 
+## SSH works by hand but domus calls the host unreachable
+
+Manual `ssh` connects, yet onboard rows say *"the host key is not
+trusted yet"* (or Ansible reports `Host key verification failed`):
+automated commands have no terminal, so **they cannot accept a new host
+key** — you must connect directly once first.
+
+```bash
+ssh cloud-admin@<host> true         # accept the fingerprint, once
+# Rebuilt server / reused IP? The stored key now conflicts:
+ssh-keygen -R <host>
+ssh cloud-admin@<host> true
+```
+
+Use the exact identity and port from `project.yaml` (`remote_user`,
+`-p remote_port`): known_hosts keys non-default ports as `[host]:port`
+entries, and provisioning's own login proof depends on it.
+
 ## Services won't start
 
 ```bash

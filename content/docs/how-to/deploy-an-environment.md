@@ -29,8 +29,9 @@ explains why.
   [prepare a domain](/docs/how-to/prepare-a-domain/#verify-before-you-deploy)
 - [x] Provider firewall + host: ports **80/443** reachable (HTTP-01
   must complete from outside)
-- [x] SSH works as `cloud-admin` on the configured port, `~/.ssh/config`
-  and `remote_port` both updated after provisioning
+- [x] SSH works as `cloud-admin` on the configured port — you have
+  logged in **once manually** so the host key is trusted, and
+  `~/.ssh/config` and `remote_port` both updated after provisioning
 - [x] Vault complete: `domus secrets check -e prod` all rows set
 - [x] *(if external services)* `<slug>-edge` network created on the host
 

@@ -34,7 +34,7 @@ state, so re-running converges instead of duplicating.
 | ---- | ------------ |
 | `lldap-admin` | Seeds users + groups from the bootstrap JSON (`/app/bootstrap.sh` in the container). Passwords seeded once (prod users are seeded passwordless; the reset flow sets the first password — see [manage users](/docs/how-to/manage-users/)); **must run before the first SSO sign-in**, because the portal checks against an empty directory otherwise. A rotated admin password makes the row *unverifiable*, not unseeded. |
 | `seafile-restart` | One restart, only when needed: Seafile's first boot overwrites the OAuth settings fragment; the probe sees it missing and domus restarts. |
-| `photos-admin` | Creates the first Immich admin (the manifest's admin-group account) via the setup-only API. Asks that account's local password **once**; never stored. SSO logins go through Authelia afterwards. (Wrong person administered? Promote from Administration → Users → Make Admin.) |
+| `photos-admin` | Creates the first Immich admin (the manifest's admin-group account) via the setup-only API. It asks for a temporary password and creates the account, only once as the API confirms signup is open: never while immich is cold, never when an admin already exists. Never stored. SSO logins go through Authelia afterwards. (Wrong person administered? Promote from Administration → Users → Make Admin.) |
 | `backup-init` | `restic init` inside `restic-scheduler` (idempotent). **Must precede any `domus backup run`**: there is no repository until this exists. Proof it worked: `domus backup list -e <env>`. |
 
 (Backup rows appear only when restic is enabled; with no readable

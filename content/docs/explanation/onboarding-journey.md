@@ -9,16 +9,16 @@ showTableOfContents: true
 showBreadcrumbs: true
 ---
 
-A Domus deployment materialises through an ordered sequence of **user steps** (domain registration, account creation, record management...) and **domus steps** (the tooling automations for each stage). The two interleave: a domus step fails, or silently corrupts state, unless the user steps it depends on were done first. That ordering — not the command list — is what this page documents.
+A Domus deployment materialises through an ordered sequence of **user steps** (domain registration, account creation, record management...) and **domus steps** (the tooling automations for each stage). The two interleave, and the CLI will need some preconditions to be met in order to enable a deployment. That ordering is covered by this page.
 
-Every row in the stages below carries one of two tags:
+All steps below are attributed to either:
 
 | Tag | Meaning |
 | --- | ------- |
-| **You** | User-only. No command performs this; you do it, but the how-to guides can assist you. |
+| **You** | User-only. Managing your domain, registering to external services, and other processes. The how-to guides can assist you. |
 | **domus** | Automated. The CLI handles it, either directly or after you confirm the proposed action. |
 
-## The walk, not a waypoint
+## The onboarding journey
 
 Two CLI features carry the automated side of the journey:
 
@@ -27,17 +27,17 @@ Two CLI features carry the automated side of the journey:
 | **project wizard** | `domus init` | Asks the project questions, then writes `project.yaml` (source of truth). |
 | **onboarding walk** | `domus onboard` | A derived checklist over the whole journey, completed stage by stage. |
 
-`domus onboard` is the tool's *mirror* of this journey, not a stop along it. It opens with a welcome panel that explains the process and links to the relevant guides, then reads what already exists (artifacts, files, probe results) and derives one row per stage: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **provision**, **deployment**, **bootstrap**. `domus status` reports the same table at any time without changing anything.
+`domus onboard` is the command containing much of the automatable bits of this journey. It opens with a welcome panel that explains the process and links to the relevant guides, then reads what already exists (artifacts, files, probe results) and checks status for the different stages: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **provision**, **deployment**, **bootstrap**. `domus status` reports the same table at any time without changing anything.
 
-What the walk can *complete* is exactly the **domus**-tagged rows of this journey: the project wizard when `project.yaml` is missing, then `env generate`, `deploy setup`, the secrets check→edit→re-audit loop, `provision --bootstrap` on a host that answers ssh but has no docker, `deploy up`, and the automatable bootstrap steps — each offered with one confirmation, behind its risk gate (`--yes` accepts offers but never a gate). The **bootstrap** row verifies only those automatable steps against the live stack. Sign-off is deliberately not a row: no probe can prove a person was satisfied, so the walk ends with an outro pointing at [the guide](/docs/how-to/sign-off-the-stack/) and `domus status --strict` means "the machine work is done".
+Again, **domus**-tagged stages can be completed automatically, either by the onboard command or by using oter commands. For instance, if the `project.yaml` is missing, `domus init` and/or `domus onboard` will create it, helped by your input. Sign-off contains any post-deployment work that becomes the user's responsibility as the instance's admin, and will vary depending on how you decide to run it (see [the guide](/docs/how-to/sign-off-the-stack/)).
 
-What the walk cannot see is the rest: domain registration, VPS rental, the SSH port change, DNS records, key backups, the family rollout. Those are real journey steps with no checklist row, and no green verdict proves them. That is precisely why the ordering below matters.
+Steps that domus can't manage include: domain registration, VPS rental, the SSH port change, DNS records, key backups, the family rollout.
 
-If you prefer to drive, every stage keeps its own verb (`init`, `env generate`, `deploy setup`, `secrets`, `provision`, `deploy`, `bootstrap`); the walk's `--stage`, `--from`, `--skip-deploy`, and `-e` flags run it in pieces, and in a non-interactive terminal it degrades to the plain checklist with those commands.
+If you prefer to drive, every stage in the onboard journey can be run with a explicit, isolated command: (`init`, `env generate`, `deploy setup`, `secrets`, `provision`, `deploy`, `bootstrap`).
 
 ## Prerequisites and preparation
 
-Everything in this stage is **You**. These steps set the scenario for later installation and deployment.
+Everything in this stage is for **You**. These steps set the scenario for later installation and deployment, and you should be comfortable with them before you attempt onboarding:
 
 1. [Choose the hosting model](/docs/how-to/choose-hosting/): homelab or VPS.
 2. [Register a domain](/docs/how-to/prepare-a-domain/). Your registrar must let you edit nameservers, and ideally support DNSSEC records.
@@ -91,9 +91,13 @@ The first stage with CLI work in it, though the vault keys remain your responsib
 
 1. **You**: [Write `~/.ssh/config`](/docs/how-to/prepare-ssh/#configure-sshconfig), adding the `ControlMaster` block for each `remote_host`. Connection multiplexing is required for reasonable deploy speed.
 2. **You**: [Verify root SSH on port 22](/docs/how-to/prepare-ssh/#verify-root-ssh)
-   to the fresh box. Both provisioning playbooks assume it on their
-   first run.
-3. **domus**: `domus provision vps|homelab --bootstrap` shows the plan and waits for your confirmation, then runs Ansible: hardening, and other host setup.
+   to the fresh box — by **connecting once manually** (`ssh root@<host> hostname`).
+   Both provisioning playbooks assume root SSH on their first run, and only an
+   interactive connect can accept the server's host key; automated commands fail
+   the handshake until you have.
+3. **domus**: `domus provision vps|homelab` dials the host, picks the identity it
+   can use (root on 22 ⇒ bootstrap mode, stated in the plan panel), shows the plan
+   and waits for your confirmation, then runs Ansible: hardening, and other host setup.
 4. **You**: [Finish VPS provisioning by hand](/docs/how-to/provision-a-host/#after-provisioning-the-port-change). Log in as `cloud-admin` on the new port, update `~/.ssh/config`
    **and** `remote_port`, then run `domus env generate -e prod`.
 5. **You** *(optional)*: `docker network create <slug>-edge` on every
@@ -101,8 +105,9 @@ The first stage with CLI work in it, though the vault keys remain your responsib
    `deploy up`.
 
 The walk has a **provision** row: it probes the host live (does ssh
-dial, does `docker` answer over it), offers
-`domus provision <target> --bootstrap` when docker is missing, and
+dial, does `docker` answer over it — and, on a silent deploy identity,
+whether the fresh-host door at root:22 answers), offers
+`domus provision <target>` for a host that is not provisioned yet, and
 blocks the deployment row until the machine is ready. The manual port
 change afterwards is still invisible to it: if `remote_port` and
 reality disagree, the next probe reports the host unreachable and the
@@ -253,7 +258,7 @@ flowchart LR
 | Rule | Why |
 | ---- | --- |
 | `env generate` → `deploy setup` | setup copies `dev`'s generated `.env` onto the hosting env and errors without it |
-| Root SSH on port 22 **before** `provision --bootstrap` | the playbooks' first-run assumption |
+| Root SSH on port 22, host key accepted once manually, **before** the first `provision` run | the playbooks' first-run assumption; non-interactive commands cannot trust a new host key |
 | Post-provision SSH port change **before** the next deploy | every remote command uses `remote_port` + `~/.ssh/config` |
 | `DESEC_TOKEN` + delegation **before** the first homelab deploy | DNS-01 issuance and the `_acme-challenge` writes |
 | DNS records **before** the first prod deploy | HTTP-01 validation connects to wherever the records point |
