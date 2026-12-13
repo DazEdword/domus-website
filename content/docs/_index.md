@@ -23,7 +23,7 @@ Concrete tasks with clear goals in ordered steps. This includes some
 habits and best practices ([why that matters](/docs/explanation/onboarding-journey/#the-human-only-steps-are-the-point)):
 
 - Before anything runs: [hosting model](/docs/how-to/choose-hosting/), [domain](/docs/how-to/prepare-a-domain/), [deSEC](/docs/how-to/set-up-desec/), [SMTP](/docs/how-to/prepare-smtp/), [B2](/docs/how-to/prepare-backblaze-b2/), [SSH](/docs/how-to/prepare-ssh/), [homelab network](/docs/how-to/prepare-homelab-network/) guides.
-- Building: [start a project](/docs/how-to/start-a-project/), [back up keys](/docs/how-to/back-up-your-keys/), [secrets](/docs/how-to/manage-secrets/), [provision](/docs/how-to/provision-a-host/), [deploy](/docs/how-to/deploy-an-environment/), [bootstrap](/docs/how-to/bootstrap-apps/).
+- Building: [start a project](/docs/how-to/start-a-project/), [back up keys](/docs/how-to/back-up-your-keys/), [secrets](/docs/how-to/manage-secrets/), [provision](/docs/how-to/provision-a-host/), [deploy](/docs/how-to/deploy-an-environment/), [bootstrap](/docs/how-to/bootstrap-apps/), [sign-off](/docs/how-to/sign-off-the-stack/).
 - Running & Operating: [family rollout](/docs/how-to/invite-your-family/), [devices](/docs/how-to/connect-devices/), [backups](/docs/how-to/run-backups/), [restores](/docs/how-to/restore-data/), [lost age keys](/docs/how-to/recover-a-lost-age-key/), [lost backup keys](/docs/how-to/recover-a-lost-restic-password/), [observability](/docs/how-to/set-up-observability/), [maintenance](/docs/how-to/keep-it-running/), [troubleshooting](/docs/how-to/troubleshoot/).
 
 ## [References](/docs/reference/)

@@ -145,7 +145,7 @@ domus backup list -e prod        # proof it exists
 
 Then do the human first-startup rows in this order; every step's
 detail is in
-[Finish first startup](/docs/how-to/bootstrap-apps/):
+[Sign off the stack](/docs/how-to/sign-off-the-stack/):
 
 1. **Portal:** sign in at `auth.<domain>` after the seed (law #7), and
    register a passkey or TOTP on your account while you're the only
@@ -160,7 +160,8 @@ detail is in
 4. *(Optional)* `domus deploy otel up -e prod`, tunnel to Grafana,
    confirm the datasources answer.
 
-→ [Finish first startup](/docs/how-to/bootstrap-apps/),
+→ [Sign off the stack](/docs/how-to/sign-off-the-stack/),
+[Finish first startup](/docs/how-to/bootstrap-apps/),
 [Restore data](/docs/how-to/restore-data/),
 [Set up observability](/docs/how-to/set-up-observability/)
 

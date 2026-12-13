@@ -48,7 +48,7 @@ it daily.)
 ## Prove it: the datasource rows
 
 These checks are the `observability-datasources` guidance row of the
-[bootstrap table](/docs/how-to/bootstrap-apps/#observability), and they
+[sign-off table](/docs/how-to/sign-off-the-stack/#observability), and they
 verify everything here:
 
 1. **Connections → Data sources**: Prometheus and Loki are

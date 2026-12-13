@@ -27,9 +27,9 @@ Two CLI features carry the automated side of the journey:
 | **project wizard** | `domus init` | Asks the project questions, then writes `project.yaml` (source of truth). |
 | **onboarding walk** | `domus onboard` | A derived checklist over the whole journey, completed stage by stage. |
 
-`domus onboard` is the tool's *mirror* of this journey, not a stop along it. It reads what already exists — artifacts, files, probes — and derives one row per stage: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **deployment**, **bootstrap**. Nothing is recorded, so interrupting, resuming, and starting over are all just walking again; `domus status` reports the same table at any time without changing anything.
+`domus onboard` is the tool's *mirror* of this journey, not a stop along it. It opens with a welcome panel that explains the process and links to the relevant guides, then reads what already exists (artifacts, files, probe results) and derives one row per stage: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **provision**, **deployment**, **bootstrap**. `domus status` reports the same table at any time without changing anything.
 
-What the walk can *complete* is exactly the **domus**-tagged rows of this journey: the project wizard when `project.yaml` is missing, then `env generate`, `deploy setup`, the secrets check→edit→re-audit loop, `deploy up`, and the automatable bootstrap steps — each offered with one confirmation, behind its risk gate (`--yes` accepts offers but never a gate). In the bootstrap stage it also *lists* the first-startup guidance rows and counts how many await a human; it performs none of them.
+What the walk can *complete* is exactly the **domus**-tagged rows of this journey: the project wizard when `project.yaml` is missing, then `env generate`, `deploy setup`, the secrets check→edit→re-audit loop, `provision --bootstrap` on a host that answers ssh but has no docker, `deploy up`, and the automatable bootstrap steps — each offered with one confirmation, behind its risk gate (`--yes` accepts offers but never a gate). The **bootstrap** row verifies only those automatable steps against the live stack. Sign-off is deliberately not a row: no probe can prove a person was satisfied, so the walk ends with an outro pointing at [the guide](/docs/how-to/sign-off-the-stack/) and `domus status --strict` means "the machine work is done".
 
 What the walk cannot see is the rest: domain registration, VPS rental, the SSH port change, DNS records, key backups, the family rollout. Those are real journey steps with no checklist row, and no green verdict proves them. That is precisely why the ordering below matters.
 
@@ -100,9 +100,13 @@ The first stage with CLI work in it, though the vault keys remain your responsib
    host that will route external stacks, **before** the first
    `deploy up`.
 
-The walk has no provisioning row: it neither runs `provision` nor probes the box. If `remote_port`
-and reality disagree after the port change, the next deploy fails on the connection — not on a
-checklist verdict.
+The walk has a **provision** row: it probes the host live (does ssh
+dial, does `docker` answer over it), offers
+`domus provision <target> --bootstrap` when docker is missing, and
+blocks the deployment row until the machine is ready. The manual port
+change afterwards is still invisible to it: if `remote_port` and
+reality disagree, the next probe reports the host unreachable and the
+fix is on you (`env generate`, plus the updated `~/.ssh/config`).
 
 ## Pre-first-deploy checklist
 
@@ -145,40 +149,43 @@ true.
 
 ## The first-startup table
 
-These are the bootstrap registry's guidance rows: steps the probe can
-*verify* but not perform — the only manual work the walk itself lists.
-Onboarding shows this table and later confirms some rows, but performs
-none of them. Every one is yours to do by hand.
+These are the bootstrap registry's guidance rows, the sign-off work
+covered in [Sign off the stack](/docs/how-to/sign-off-the-stack/):
+things a probe can neither perform nor verify, which is why they are not
+a checklist row. When the machine work finishes, `domus onboard` closes
+with an outro pointing here, and `domus deploy bootstrap -e <env>
+--check` prints the same list on demand. A healthy stack shows no red
+flag for any step below.
 
-1. [Confirm the SSO portal](/docs/how-to/bootstrap-apps/#identity):
+1. [Confirm the SSO portal](/docs/how-to/sign-off-the-stack/#identity):
    sign in at `auth.<domain>` *after* the seed, and register a **passkey
    or TOTP for at least one account before adding the family** (prod
    enforces 2FA and 12-character passwords).
-2. [Seafile admin](/docs/how-to/bootstrap-apps/#applications): sign in
+2. [Seafile admin](/docs/how-to/sign-off-the-stack/#applications): sign in
    with `SEAFILE_ADMIN_EMAIL` and its matching password, create the
    first team library, and **change the admin password immediately**.
-3. [AFFiNE](/docs/how-to/bootstrap-apps/#applications): create the
+3. [AFFiNE](/docs/how-to/sign-off-the-stack/#applications): create the
    first admin (it cannot be pre-seeded), then paste the OIDC Client ID
    (`affine`) and `AFFINE_OIDC_SECRET` under Admin → Settings → OAuth.
    This is one-time and, by the app's design, invisible to the
    environment. Create the shared workspace.
-4. [Firefly III](/docs/how-to/bootstrap-apps/#applications): run its
+4. [Firefly III](/docs/how-to/sign-off-the-stack/#applications): run its
    setup wizard; the app key is `FIREFLY_APP_KEY`. Connect your first
    bank feed or CSV.
-5. [KitchenOwl](/docs/how-to/bootstrap-apps/#applications): the first
+5. [KitchenOwl](/docs/how-to/sign-off-the-stack/#applications): the first
    OIDC sign-in silently creates the account; create the household and
    invite the family by link or QR.
-6. [Prove sync the hard way](/docs/how-to/bootstrap-apps/#proofs): put
+6. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.
-7. [Prove outbound mail](/docs/how-to/bootstrap-apps/#proofs): trigger a
+7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): trigger a
    password-reset from the portal and check the inbox and spam (on dev,
    the Mailpit UI).
-8. [Prove one restore](/docs/how-to/bootstrap-apps/#proofs):
+8. [Prove one restore](/docs/how-to/sign-off-the-stack/#verify-services):
    `domus restore verify --from <env>` into dev's disposable volumes,
    inspect, then `restore verify destroy`. A backup that was never
    restored proves nothing.
-9. [Observability](/docs/how-to/bootstrap-apps/#proofs):
+9. [Observability](/docs/how-to/sign-off-the-stack/#observability):
    `domus deploy otel up -e <env>`, tunnel to Grafana, log in with
    `GRAFANA_ADMIN_*`, and confirm the Prometheus and Loki datasources
    answer.
@@ -238,7 +245,7 @@ flowchart LR
     P[provision] --> D
     DNS[DNS / delegation] --> D
     D --> E[deploy bootstrap]
-    E --> F[user first-startup table]
+    E --> F[sign-off outro: human table]
     F --> G[family rollout]
 ```
 {{< /mermaid >}}
