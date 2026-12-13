@@ -34,6 +34,7 @@ first, since DNS propagation takes 24 to 48 hours.
 - [ ] Domain registered with a registrar that can edit nameservers (DNSSEC for 🏠); [guide](/docs/how-to/prepare-a-domain/)
 - [ ] 🏠 deSEC account, zone, delegation, DS record, API token; [guide](/docs/how-to/set-up-desec/)
 - [ ] VPS rented to spec, with **root SSH on port 22** and the provider firewall open on 22/80/443; [specs](/docs/how-to/provision-a-host/#before-you-rent)
+- [ ] Connected to the host **once, manually** (`ssh root@<VPS_IP> hostname`) — automated commands cannot accept the server's host key themselves; [proof steps](/docs/how-to/prepare-ssh/#verify-root-ssh)
 - [ ] B2: one bucket for the hosting environment, app key with list + delete; [guide](/docs/how-to/prepare-backblaze-b2/)
 - [ ] SMTP relay chosen, host/port/user/from recorded, app password minted; [guide](/docs/how-to/prepare-smtp/)
 - [ ] 🏠 Network: static LAN IP, router DNS for `*.<domain>`, WireGuard profiles, optional NFS export; [guide](/docs/how-to/prepare-homelab-network/)
@@ -76,7 +77,9 @@ domus secrets check -e prod        # the loop closes here
 
 ```bash
 # Control node first: ~/.ssh/config ControlMaster block, Port 22 (🏠 stays)
-domus provision vps --bootstrap    # or: domus provision homelab --bootstrap
+domus provision vps    # or: domus provision homelab — fresh hosts are
+                       # detected and bootstrapped automatically (the
+                       # plan panel says so before you confirm)
 ```
 
 Read the plan it shows, confirm, let Ansible run. **VPS only:** do the

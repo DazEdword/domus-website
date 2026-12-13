@@ -9,10 +9,9 @@ showTableOfContents: true
 showBreadcrumbs: true
 ---
 
-Your family cloud lives on `<subdomain>.<your domain>`: the cert, the
-portal, every client. The domain is the one asset no command can create
-for you, and registrar support for two specific capabilities decides
-how smooth the whole setup is.
+Your family cloud lives on your top domain `<your domain>`, or in `<subdomain>.<your domain>`.
+Domains are not managed by this tool at all. This document specifies capabilities required to
+have a smooth setup with domus.
 
 ## What to look for in a registrar
 
@@ -24,8 +23,8 @@ how smooth the whole setup is.
 - **You can manage A/AAAA records** (or you're happy pointing the zone's
   nameservers somewhere else you control).
 
-Any mainstream registrar meeting these works. Buy the domain you want
-the family to type, the one everyone memorizes, and renew annually.
+Any mainstream registrar meeting these works (which should be the vast majority of them).
+Buy the domain you want the family to type and renew annually.
 
 ## Decide where the DNS zone is served
 
@@ -40,6 +39,9 @@ You have two paths, and Domus supports both:
   step-by-step job of its own: [Set up deSEC](/docs/how-to/set-up-desec/).
 
 ## The record shape (before the first deploy)
+
+> Note: You will need your VPS created and exposed via public IP.
+> If you don't have it yet, see [specs](/docs/how-to/provision-a-host/#before-you-rent).
 
 ### Production (VPS, HTTP-01)
 

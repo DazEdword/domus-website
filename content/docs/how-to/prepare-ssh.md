@@ -76,8 +76,13 @@ on the standard port** on first run:
 ```bash
 # Either a password login that works, or — better — inject your key now:
 ssh-copy-id root@<VPS_IP>       # or the provider's "add SSH key" panel
-ssh root@<VPS_IP> hostname      # proof, on port 22
+ssh root@<VPS_IP> hostname      # check connectivity on port 22
 ```
+
+That last command is a **mandatory check, not a convenience**. The first
+interactive connect accepts the server's host key into your
+`known_hosts`; automated paths may encounter errors and report the host as unreachable until you do. After a server rebuild on a
+reused IP the key differs: `ssh-keygen -R <VPS_IP>`, then connect again.
 
 Provider firewalls must allow 22 (plus 80/443 for the deploy later).
 If your provider hands you a nonstandard setup, fix the SSH situation
@@ -91,14 +96,20 @@ fail with a timeout unless you do the follow-up, by hand, in this
 order:
 
 1. Log in as the admin user on the new port and prove it:
+
    ```bash
-   ssh cloud-admin@vps.example.net -p 77
+   ssh cloud-admin@vps.example.net -p <your-port>
    ```
+
+   (This connect also establishes trust for the `[host]:port` key entry —
+   known_hosts stores non-default ports separately; and it is the proof
+   the playbook's own login check was designed around.)
 2. Update the `Host` block in `~/.ssh/config` (`Port 77`).
 3. Update `remote_port: "77"` in `project.yaml`
    (homelab keeps 22; its playbook doesn't touch the port).
 4. Re-render the deployment so the new port reaches the generated
    Ansible inventory and everything that reads it:
+   
    ```bash
    domus env generate -e prod
    ```
