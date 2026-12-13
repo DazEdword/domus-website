@@ -74,7 +74,7 @@ Verify cheaply: send yourself a message through the portal's
 password-reset flow and inspect the received copy's full headers (the
 "show original" / "view source" view in any webmail). SPF/DKIM "PASS"
 is the goal of
-[the smtp-proof step](/docs/how-to/sign-off-the-stack/#proofs).
+[the smtp-proof step](/docs/how-to/sign-off-the-stack/#verify-services).
 
 ## Where the values end up
 

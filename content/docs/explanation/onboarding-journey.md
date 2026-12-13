@@ -175,17 +175,17 @@ flag for any step below.
 5. [KitchenOwl](/docs/how-to/sign-off-the-stack/#applications): the first
    OIDC sign-in silently creates the account; create the household and
    invite the family by link or QR.
-6. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#proofs): put
+6. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.
-7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#proofs): trigger a
+7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): trigger a
    password-reset from the portal and check the inbox and spam (on dev,
    the Mailpit UI).
-8. [Prove one restore](/docs/how-to/sign-off-the-stack/#proofs):
+8. [Prove one restore](/docs/how-to/sign-off-the-stack/#verify-services):
    `domus restore verify --from <env>` into dev's disposable volumes,
    inspect, then `restore verify destroy`. A backup that was never
    restored proves nothing.
-9. [Observability](/docs/how-to/sign-off-the-stack/#proofs):
+9. [Observability](/docs/how-to/sign-off-the-stack/#observability):
    `domus deploy otel up -e <env>`, tunnel to Grafana, log in with
    `GRAFANA_ADMIN_*`, and confirm the Prometheus and Loki datasources
    answer.

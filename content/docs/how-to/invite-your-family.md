@@ -69,7 +69,7 @@ password model, including the service `admin` account, is in
 [manage users](/docs/how-to/manage-users/)). This is
 also the proof that outbound mail works end to end: trigger one reset
 per member during rollout
-([smtp-proof](/docs/how-to/sign-off-the-stack/#proofs)).
+([smtp-proof](/docs/how-to/sign-off-the-stack/#verify-services)).
 
 ## Removing access
 

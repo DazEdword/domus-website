@@ -59,7 +59,7 @@ One pair of addresses works on every platform:
 {{< /tabs >}}
 
 Then prove it the hard way: one calendar, one contact, confirmed on a
-second device ([the sign-off proof rows](/docs/how-to/sign-off-the-stack/#proofs)).
+second device ([the sign-off proof rows](/docs/how-to/sign-off-the-stack/#verify-services)).
 
 ## Photos (Immich mobile apps)
 
