@@ -19,7 +19,7 @@ command can make for you.
 - [Choose your hosting model](/docs/how-to/choose-hosting/): homelab vs VPS, one home per project
 - [Register and point a domain](/docs/how-to/prepare-a-domain/): registrar requirements and the records that must exist **before the first deploy**
 - [Set up deSEC for DNS-01 certificates](/docs/how-to/set-up-desec/): account, zone, NS delegation, DS record, API token (homelab path)
-- [Prepare SMTP credentials](/docs/how-to/prepare-smtp/): relay setup, app-password quirks, SPF/DKIM
+- [Prepare SMTP credentials](/docs/how-to/prepare-smtp/) (**required**): provider endpoints (Fastmail/Gmail/Proton/Zoho), app-password quirks, the handshake check, SPF/DKIM
 - [Create the Backblaze B2 bucket](/docs/how-to/prepare-backblaze-b2/): one for your hosting environment (dev needs none), key with list+delete
 - [Prepare SSH access](/docs/how-to/prepare-ssh/): keypair, root SSH on port 22, the `~/.ssh/config` block, both before **and after** provisioning
 - [Prepare the homelab network](/docs/how-to/prepare-homelab-network/): static LAN IP, router DNS, WireGuard, NFS backup share
@@ -34,6 +34,7 @@ command can make for you.
 - [Finish first startup (bootstrap)](/docs/how-to/bootstrap-apps/): what `domus deploy bootstrap` automates and how the checklist verifies it
 - [Sign off the stack](/docs/how-to/sign-off-the-stack/): the post-deployment instance administrator checklist
 - [Invite your family](/docs/how-to/invite-your-family/): temporary passwords, 2FA enrollment order, growing the roster
+- [Reset a password without email](/docs/how-to/reset-a-password-break-glass/): break-glass only — tunnel to LLDAP and write it by hand until (not instead of) configuring SMTP
 - [Connect devices](/docs/how-to/connect-devices/): phones, laptops, calendar clients, WireGuard profiles
 
 ## Backups and recovery

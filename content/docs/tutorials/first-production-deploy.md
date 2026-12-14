@@ -36,10 +36,10 @@ first, since DNS propagation takes 24 to 48 hours.
 - [ ] VPS rented to spec, with **root SSH on port 22** and the provider firewall open on 22/80/443; [specs](/docs/how-to/provision-a-host/#before-you-rent)
 - [ ] Connected to the host **once, manually** (`ssh root@<VPS_IP> hostname`) — automated commands cannot accept the server's host key themselves; [proof steps](/docs/how-to/prepare-ssh/#verify-root-ssh)
 - [ ] B2: one bucket for the hosting environment, app key with list + delete; [guide](/docs/how-to/prepare-backblaze-b2/)
-- [ ] SMTP relay chosen, host/port/user/from recorded, app password minted; [guide](/docs/how-to/prepare-smtp/)
+- [ ] **SMTP relay chosen (required)** — host/port/user/from recorded, app password minted; `domus onboard` verifies the handshake before mail is trusted; [guide](/docs/how-to/prepare-smtp/)
 - [ ] 🏠 Network: static LAN IP, router DNS for `*.<domain>`, WireGuard profiles, optional NFS export; [guide](/docs/how-to/prepare-homelab-network/)
 - [ ] Control node tooling installed, SSH keypair exists; [guide](/docs/how-to/prepare-ssh/#prepare-the-control-node)
-- [ ] Wizard answers collected (name/slug, realm, admin and ACME emails, timezone, hostnames, roster, restic repository, remote coordinates); [list](/docs/how-to/start-a-project/#before-you-run-init)
+- [ ] Wizard answers collected (name/slug, realm, admin and ACME emails, timezone, hostnames, SMTP relay, roster, restic repository, remote coordinates); [list](/docs/how-to/start-a-project/#before-you-run-init)
 
 ## 1. Scaffold the project
 
@@ -108,6 +108,11 @@ Then let the machine confirm your homework:
 ```bash
 domus onboard          # or: domus status; every open row names its completing command
 ```
+
+Among them the **mail** row is required, not advisory: it runs the SMTP
+handshake against your relay (without sending anything) and refuses to
+close until the configuration and `SMTP_PASSWORD` actually authenticate
+([what it checks](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)).
 
 ## 5. Deploy: the protected-environment confirmation
 

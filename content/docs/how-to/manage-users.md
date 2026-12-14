@@ -20,7 +20,7 @@ covers the rollout process for family users, whereas this page covers the mechan
 | Account | Who uses it | Where its password comes from | How it changes |
 | ------- | ----------- | ----------------------------- | -------------- |
 | LLDAP `admin` (built-in) | Machines: Authelia's LDAP bind, the seed login, the LLDAP UI | Random, in the vault as `LLDAP_ADMIN_PASSWORD`. LLDAP creates the account at first boot from that env var, not from the seed. | By design, it doesn't. See [changing the admin password](#changing-the-admin-password). |
-| Family admin(s) | You and whoever else has family admin privileges | Seeded without a password in production. The first one arrives via a reset link (requires SMTP config), or an admin writes one in the UI. | Platform settings. |
+| Family admin(s) | You and whoever else has family admin privileges | Seeded without a password in production. The first one arrives via a reset link (requires SMTP config), or an admin writes one in the UI ([break-glass](/docs/how-to/reset-a-password-break-glass/)). | Platform settings. |
 | Family | Everyone else | Same as human admins. | Same, plus email self-service once SMTP works. |
 
 ## The user roster
@@ -70,8 +70,14 @@ yet:
    [smtp-proof](/docs/how-to/sign-off-the-stack/#verify-services).
 2. **SMTP is not live**, or the person has no email. You write an
    initial password in the LLDAP UI over the tunnel, hand it out out
-   of band, and they change it on first login. Step 2 of the
-   [rollout loop](/docs/how-to/invite-your-family/#the-rollout-loop-per-member).
+   of band, and they change it on first login — the full manual
+   procedure is
+   [reset a password without email (break-glass)](/docs/how-to/reset-a-password-break-glass/).
+   Step 2 of the
+   [rollout loop](/docs/how-to/invite-your-family/#the-rollout-loop-per-member)
+   rides on the same mechanism. **Mail is a required part of the
+   stack** ([prepare SMTP](/docs/how-to/prepare-smtp/)); do not settle
+   into path 2.
 
 On that first portal visit they also register a passkey or TOTP:
 prod enforces 2FA and the 12-character policy
@@ -113,7 +119,9 @@ domus deploy up -e <env>
 domus deploy bootstrap -e <env> --step lldap-admin   # probe passes again
 ```
 
-(The reset switch is LLDAP's own documented break-glass.) If the
+(The reset switch is LLDAP's own documented break-glass — the per-user
+form of it is covered in
+[reset a password without email](/docs/how-to/reset-a-password-break-glass/).) If the
 vault itself is gone, this stops being a user-management task: see
 [recover from a lost age key](/docs/how-to/recover-a-lost-age-key/).
 
