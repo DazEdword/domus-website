@@ -27,7 +27,12 @@ Two CLI features carry the automated side of the journey:
 | **project wizard** | `domus init` | Asks the project questions, then writes `project.yaml` (source of truth). |
 | **onboarding walk** | `domus onboard` | A derived checklist over the whole journey, completed stage by stage. |
 
-`domus onboard` is the command containing much of the automatable bits of this journey. It opens with a welcome panel that explains the process and links to the relevant guides, then reads what already exists (artifacts, files, probe results) and checks status for the different stages: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **provision**, **deployment**, **bootstrap**. `domus status` reports the same table at any time without changing anything.
+`domus onboard` is the command containing much of the automatable bits of this journey. It opens with a welcome panel that explains the process and links to the relevant guides, then reads what already exists (artifacts, files, probe results) and checks status for the different stages: **config**, **project**, **generation**, **control-tools**, **keys**, **secrets**, **mail**, **provision**, **deployment**, **bootstrap**. `domus status` reports the same table at any time without changing anything.
+
+The **mail** stage manages outbound
+mail configuration enabling password resets, invites, and alerts. Ensures `SMTP_PASSWORD` is in the vault, **and** a verified SMTP handshake. Deferring it in the wizard
+is allowed, with password resets falling back to
+[the break-glass reset](/docs/how-to/reset-a-password-break-glass/).
 
 Again, **domus**-tagged stages can be completed automatically, either by the onboard command or by using oter commands. For instance, if the `project.yaml` is missing, `domus init` and/or `domus onboard` will create it, helped by your input. Sign-off contains any post-deployment work that becomes the user's responsibility as the instance's admin, and will vary depending on how you decide to run it (see [the guide](/docs/how-to/sign-off-the-stack/)).
 
@@ -55,7 +60,7 @@ Everything in this stage is for **You**. These steps set the scenario for later 
         Ubuntu 24.04+, 2 GB RAM / 2 CPU / 50 GB disk, **root SSH on
         port 22**, and a provider firewall open on 22/80/443.
 4. [Prepare Backblaze B2](/docs/how-to/prepare-backblaze-b2/): one bucket for the hosting environment, and an application key with **list + delete** rights (restic prune needs delete).
-5. [Prepare SMTP](/docs/how-to/prepare-smtp/): record the host, port, user, and from-address. Many providers require 2FA before an app password can be minted, and SPF/DKIM can affect mail deliverability.
+5. [Prepare SMTP](/docs/how-to/prepare-smtp/) (**required**): record the host, port, user, and from-address. Many providers require 2FA before an app password can be minted, and SPF/DKIM can affect mail deliverability. Without a working relay, password resets only happen through [the break-glass procedure](/docs/how-to/reset-a-password-break-glass/).
 6. [Prepare the control node](/docs/how-to/prepare-ssh/#prepare-the-control-node): Install the tooling and create an SSH keypair.
 7. [Prepare your project data](/docs/how-to/start-a-project/#before-you-run-init).
 8. *(optional)* Plan `external_services`. The `<slug>-edge` network is created **by hand, once per host**, an intentional manual step.
@@ -70,7 +75,7 @@ The first stage with CLI work in it, though the vault keys remain your responsib
    informational user config; every key already has a default.
 3. **domus**: `domus init` runs the project wizard: **Your project** → **hosting
    model** → **Identity and network** → **Service hostnames** → **Outbound
-   mail** → **Family accounts** → **Backups** → **Remote server** →
+   mail** (required; deferral warned and tracked) → **Family accounts** → **Backups** → **Remote server** →
    review. Nothing is written until you accept the review.
 4. **domus**: `domus env generate --all`, run **before** setup (see
    [The ordering dependencies](#the-ordering-dependencies)).
@@ -104,11 +109,11 @@ The first stage with CLI work in it, though the vault keys remain your responsib
    host that will route external stacks, **before** the first
    `deploy up`.
 
-The walk has a **provision** row: it probes the host live (does ssh
+The walk has a **provision** stage: it probes the host live (does ssh
 dial, does `docker` answer over it — and, on a silent deploy identity,
 whether the fresh-host door at root:22 answers), offers
 `domus provision <target>` for a host that is not provisioned yet, and
-blocks the deployment row until the machine is ready. The manual port
+blocks the deployment stage until the machine is ready. The manual port
 change afterwards is still invisible to it: if `remote_port` and
 reality disagree, the next probe reports the host unreachable and the
 fix is on you (`env generate`, plus the updated `~/.ssh/config`).
@@ -117,7 +122,7 @@ fix is on you (`env generate`, plus the updated `~/.ssh/config`).
 
 Everything here is **You**, and certificate issuance depends on it: a missing record is not a
 configuration error. Nothing surfaces it until the first `deploy up` runs the ACME order and
-fails. No onboarding row probes DNS either — once the checklist is green, the walk will happily
+fails. No onboarding stage probes DNS either — once the checklist is green, the walk will happily
 offer `deploy up` against unreachable records. Only you can tell whether the branch below is
 true.
 
@@ -157,7 +162,7 @@ true.
 These are the bootstrap registry's guidance rows, the sign-off work
 covered in [Sign off the stack](/docs/how-to/sign-off-the-stack/):
 things a probe can neither perform nor verify, which is why they are not
-a checklist row. When the machine work finishes, `domus onboard` closes
+a checklist stage. When the machine work finishes, `domus onboard` closes
 with an outro pointing here, and `domus deploy bootstrap -e <env>
 --check` prints the same list on demand. A healthy stack shows no red
 flag for any step below.
@@ -183,9 +188,12 @@ flag for any step below.
 6. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.
-7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): trigger a
+7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): the
+   **mail** stage already verified the relay handshake without sending; trigger a
    password-reset from the portal and check the inbox and spam (on dev,
-   the Mailpit UI).
+   the Mailpit UI) — that closes the deliverability question. If mail
+   is still unconfigured, resets meanwhile need
+   [the break-glass route](/docs/how-to/reset-a-password-break-glass/).
 8. [Prove one restore](/docs/how-to/sign-off-the-stack/#verify-services):
    `domus restore verify --from <env>` into dev's disposable volumes,
    inspect, then `restore verify destroy`. A backup that was never
@@ -223,7 +231,7 @@ With a live stack behind you, everything from here is yours to own.
 
 ## The human-only steps are the point
 
-It is tempting to read the **You** rows as automation gaps — leftovers
+It is tempting to read the **You** stages as automation gaps — leftovers
 waiting for a future release to erase them. Most are the opposite: the
 design deliberately keeps a human on the critical path where a machine
 holding the same power would be the weakest link. The age keys no

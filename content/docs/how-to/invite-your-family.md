@@ -63,13 +63,20 @@ Immich, Seafile, KitchenOwl invites, calendar accounts. See
 
 ## Password resets
 
-Once SMTP is real, members can reset their own passwords by email from
-the portal; until then, admin resets happen in the LLDAP UI (the full
-password model, including the service `admin` account, is in
-[manage users](/docs/how-to/manage-users/)). This is
-also the proof that outbound mail works end to end: trigger one reset
-per member during rollout
-([smtp-proof](/docs/how-to/sign-off-the-stack/#verify-services)).
+Mail is a required step, so the intended state is: **SMTP is live** and
+members reset their own passwords by email from the portal. Until you
+get there (a deferred relay, or someone with no working email), the
+manual admin reset (tunnel to LLDAP, write the password) is documented
+end to end in
+[reset a password without email (break-glass)](/docs/how-to/reset-a-password-break-glass/).
+The full password model, including the service `admin` account, is in
+[manage users](/docs/how-to/manage-users/). Once mail works, triggering
+one real reset per member during rollout is also the proof that outbound
+mail arrives end to end
+([smtp-proof](/docs/how-to/sign-off-the-stack/#verify-services)) —
+distinct from the automatic handshake check that already proved the
+configuration
+([prepare SMTP](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)).
 
 ## Removing access
 

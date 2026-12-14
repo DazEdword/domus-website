@@ -46,8 +46,10 @@ covered in detail by this documentation.
 - **CalDAV/CardDAV round trips** (`calendar-check`, `contacts-check`):
   create one calendar and one contact and **confirm them on a second
   device**.
-- **Outbound mail** (`smtp-proof`): trigger a password reset from the
-  portal; check inbox **and spam** (on dev it appears in the Mailpit
+- **Outbound mail** (`smtp-proof`): the **mail** checklist is verified,
+  ([what it proves](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email));
+  this is the remaining end-to-end fact. Trigger a password reset from
+  the portal; check inbox **and spam** (on dev it appears in the Mailpit
   UI). SPF/DKIM decide this, not the SMTP handshake
   ([prepare SMTP](/docs/how-to/prepare-smtp/#deliverability-spf-dkim-and-a-little-dmarc)).
 - **Backup and local verify** (`restore-proof`): *"a backup that was never restored

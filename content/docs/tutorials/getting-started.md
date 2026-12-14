@@ -83,6 +83,10 @@ A few dev-specific notes while you confirm:
 
 - The secrets stage should close without edits: dev needs no
   human-minted secrets.
+- `dev` uses Mailpit as its relay, so
+  the checklist reports it done with nothing to configure. The relay
+  requirement lands when you create a hosting environment
+  ([prepare SMTP](/docs/how-to/prepare-smtp/)).
 - `env generate` writes a `mise.toml` into the project. If `sops` or
   `age` aren't on this machine yet, the control-tools row says so, and
   `domus control install` realizes the pinned versions through mise

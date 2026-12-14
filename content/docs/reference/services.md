@@ -32,7 +32,7 @@ the first-run ritual for each app is in
 | Component | Role | Operational notes |
 | --------- | ---- | ----------------- |
 | **Authelia** | SSO portal (`https://auth.yourdomain.com`), TOTP/passkey 2FA, OIDC provider, forward-auth policy point | Hard-rejects HTTP ([why](/docs/explanation/why-https-everywhere/)). Password policy and `one_factor`/`two_factor` per environment ([profiles](/docs/reference/environments/)). |
-| **LLDAP** | The directory of record: users, groups (`admin`, `family`), email password resets | **Never publicly exposed**: no subdomain by design. Admin UI over an SSH tunnel: `ssh -L 17170:localhost:17170 <remote_user>@<remote_host>` → `http://localhost:17170`. Users are declared in `project.yaml` (`lldap.users`) and seeded by the `lldap-admin` bootstrap step. |
+| **LLDAP** | The directory of record: users, groups (`admin`, `family`), email password resets | **Never publicly exposed**: no subdomain by design. Admin UI over an SSH tunnel: `ssh -L 17170:localhost:17170 <remote_user>@<remote_host>` → `http://localhost:17170` (this is also the [break-glass reset route](/docs/how-to/reset-a-password-break-glass/) while SMTP is unconfigured). Users are declared in `project.yaml` (`lldap.users`) and seeded by the `lldap-admin` bootstrap step. |
 
 ## Edge and support components
 
