@@ -39,9 +39,10 @@ apply to both.
 
 ### Before you rent
 
-- Ubuntu **24.04+**, **2 GB RAM / 2 CPU / 50 GB** minimum. 4 GB RAM
-  gives more comfortable headroom, especially if you're planning to
-  run the observability stack.
+- Ubuntu **24.04+**. **4 GB
+  RAM / 2 vCPU / 50 GB disk** is the minimum requirement, **8 GB RAM** the
+  comfortable choice (especially with machine learning and the observability stack on).
+  ([Sizing the host](/docs/how-to/choose-hosting/#sizing-the-host).)
   Providers such as Hetzner, DigitalOcean, Vultr, Linode, OVH and many others should just work.
 - **Root SSH on port 22**: this is the playbook's first-run assumption. Follow your provider's
   instructions to ensure you have a root password login or, better, the provider's SSH-key panel
@@ -95,8 +96,8 @@ with reality. Full context:
 
 ### Before you start
 
-- Ubuntu **24.04+** on the home box, **2 GB RAM / 2 CPU / 50 GB**
-  minimum (4 GB if you plan to run the observability stack).
+- Ubuntu **24.04+** on the home box, **4 GB RAM / 2 CPU / 50 GB** minimum requirement, more is better. See
+  ([sizing the host](/docs/how-to/choose-hosting/#sizing-the-host)).
 - **Root SSH on port 22** over the LAN: this is the playbook's
   first-run assumption. Inject your public key or use the root
   password. ([keypair + ssh-copy-id](/docs/how-to/prepare-ssh/))

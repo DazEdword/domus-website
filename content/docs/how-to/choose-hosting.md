@@ -33,6 +33,31 @@ always localhost, self-signed TLS, Mailpit, with seeded test users. It is a comp
 | Cost profile | ~$0 hardware amortized + electricity | Depends on provider |
 | Operated from | The control node (on the LAN or via WireGuard) | The control node (anywhere with SSH) |
 
+## Sizing the host
+
+A Domus host runs the entire family of apps at once: identity, photos,
+files, wiki, finances, groceries, plus the databases underneath them.
+Picking individual apps out of the stack is on the roadmap; until it
+lands, plan the machine around the whole set.
+
+The photos app requires comparatively more resources than any other service, as it computes thumbnails, video transcoding, face and place recognition. Its own guidance starts
+at 6 GB of RAM for a dedicated machine (8 GB for comfort); since here
+it shares the host with everything else, the practical bands are:
+
+| Host | What to expect |
+| --- | --- |
+| **4 GB** | The workable floor for two or three people. Consider `immich_machine_learning: false` in `project.yaml`: uploads, thumbnails, and albums keep working; face and place recognition rest |
+| **8 GB** | Comfortable with ML on, ingest flowing, and room for the [observability stack](/docs/how-to/set-up-observability/) |
+| **16 GB** | Large libraries, many devices syncing at once, plenty of room to experiment |
+
+CPU matters less than memory: two vCPUs is enough to start, and the ML worker simply takes a little longer.
+
+`domus deploy up` checks the host before starting anything: RAM+swap
+too small to hold the database and the photos service together stops
+the deploy with an error; a merely tight host gets a
+warning and proceeds. Knobs live in
+[project.yaml](/docs/reference/project-yaml/#services-and-limits).
+
 ## Two devices, one control plane
 
 Whichever model you pick, a deployment is always **two devices in two
