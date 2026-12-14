@@ -28,9 +28,9 @@ its family cloud in **one** place: `dev` plus exactly one hosting model
 | **Mail** | Mailpit (no credentials) | Real relay | Real relay |
 | **Backups** | Disabled | Off-site **plus local copy** on a mounted disk (NFS) | Off-site only; daily 03:00 in `app_timezone` |
 | **Logging** | Debug | Info | Warn; error-level hunting |
-| **Resource limits** | Capped per container | Sized by user-count tier; uses the hardware | Strict tiers sized to fit a 2 GB VPS |
+| **Resource limits** | Capped per container | Sized by user-count tier; uses the hardware | Small-tier caps; `deploy up` preflights the host's RAM+swap |
 | **Caddy admin API** | Exposed (2019) | Enabled | Disabled: immutable admin |
-| **Immich ML** | Off | On | On (worker counts tuned down) |
+| **Immich ML** | On by default; flip `immich_machine_learning: false` on tight machines | On | On (worker counts tuned down) |
 | **Restart policy** | Manual; crashes stay visible | Automatic | Automatic |
 | **Observability** | On demand | On demand | On demand |
 | **Protected environment** | No | **Yes** | **Yes** |
@@ -60,9 +60,12 @@ dev**: the volumes are deleted, permanently.
 - Services reachable **without auth** on their container ports for quick
   checks: Radicale `:5232`, Immich `:2283`, Seafile `:8000`
   (`seafile_http_port`).
-- Total footprint about 1 GB on a 2 GB machine (Caddy ~50 MB, Authelia
-  ~100 MB, Radicale ~30 MB, Immich server + DB + cache ~600 MB, Seafile
-  + DB ~250 MB).
+- The dev profile runs the full app family locally, so treat your
+  control node like a small host. Idle containers are modest (~1–1.5 GB
+  together), but the bursty work — Immich ingest, ML inference, Postgres
+  migrations — is where memory actually lives. The caps come from the
+  same tier table as the hosting environments
+  ([sizing](/docs/how-to/choose-hosting/#sizing-the-host)).
 - Crashed containers **do not auto-restart**. That's intentional, so you
   notice.
 
