@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/DazEdword/domus-website/compare/v0.3.0...v0.4.0) (2026-12-14)
+
+
+### Features
+
+* smtp onboarding overhaul ([#14](https://github.com/DazEdword/domus-website/issues/14)) ([94f2761](https://github.com/DazEdword/domus-website/commit/94f2761c2f2680be35704ec909e03d5763ee97b0))
+
 ## [0.3.0](https://github.com/DazEdword/domus-website/compare/v0.2.1...v0.3.0) (2026-12-13)
 
 
