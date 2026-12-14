@@ -106,10 +106,10 @@ certificate issuance fails.
 Then let the machine confirm your homework:
 
 ```bash
-domus onboard          # or: domus status; every open row names its completing command
+domus onboard          # or: domus status; every open stage names its completing command
 ```
 
-Among them the **mail** row is required, not advisory: it runs the SMTP
+Among them the **mail** stage is required, not advisory: it runs the SMTP
 handshake against your relay (without sending anything) and refuses to
 close until the configuration and `SMTP_PASSWORD` actually authenticate
 ([what it checks](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)).

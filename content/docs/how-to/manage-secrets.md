@@ -43,7 +43,7 @@ those alone. Three (well, four values) are yours to supply:
    API tokens; shown once, so this is a two-screen job with the vault
    already open. [Set up deSEC](/docs/how-to/set-up-desec/).
 2. **`SMTP_PASSWORD`** (only with a real relay — and a real relay is
-   required, see the [mail row](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)):
+   required, see the [mail stage](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)):
    usually an app
    password, and mind the [2FA-before-app-password
    quirk](/docs/how-to/prepare-smtp/#app-passwords-and-2fa-quirks).

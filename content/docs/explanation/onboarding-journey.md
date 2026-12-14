@@ -109,11 +109,11 @@ The first stage with CLI work in it, though the vault keys remain your responsib
    host that will route external stacks, **before** the first
    `deploy up`.
 
-The walk has a **provision** row: it probes the host live (does ssh
+The walk has a **provision** stage: it probes the host live (does ssh
 dial, does `docker` answer over it — and, on a silent deploy identity,
 whether the fresh-host door at root:22 answers), offers
 `domus provision <target>` for a host that is not provisioned yet, and
-blocks the deployment row until the machine is ready. The manual port
+blocks the deployment stage until the machine is ready. The manual port
 change afterwards is still invisible to it: if `remote_port` and
 reality disagree, the next probe reports the host unreachable and the
 fix is on you (`env generate`, plus the updated `~/.ssh/config`).
@@ -122,7 +122,7 @@ fix is on you (`env generate`, plus the updated `~/.ssh/config`).
 
 Everything here is **You**, and certificate issuance depends on it: a missing record is not a
 configuration error. Nothing surfaces it until the first `deploy up` runs the ACME order and
-fails. No onboarding row probes DNS either — once the checklist is green, the walk will happily
+fails. No onboarding stage probes DNS either — once the checklist is green, the walk will happily
 offer `deploy up` against unreachable records. Only you can tell whether the branch below is
 true.
 
@@ -162,7 +162,7 @@ true.
 These are the bootstrap registry's guidance rows, the sign-off work
 covered in [Sign off the stack](/docs/how-to/sign-off-the-stack/):
 things a probe can neither perform nor verify, which is why they are not
-a checklist row. When the machine work finishes, `domus onboard` closes
+a checklist stage. When the machine work finishes, `domus onboard` closes
 with an outro pointing here, and `domus deploy bootstrap -e <env>
 --check` prints the same list on demand. A healthy stack shows no red
 flag for any step below.
@@ -189,7 +189,7 @@ flag for any step below.
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.
 7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): the
-   **mail** row already verified the relay handshake without sending; trigger a
+   **mail** stage already verified the relay handshake without sending; trigger a
    password-reset from the portal and check the inbox and spam (on dev,
    the Mailpit UI) — that closes the deliverability question. If mail
    is still unconfigured, resets meanwhile need
@@ -231,7 +231,7 @@ With a live stack behind you, everything from here is yours to own.
 
 ## The human-only steps are the point
 
-It is tempting to read the **You** rows as automation gaps — leftovers
+It is tempting to read the **You** stages as automation gaps — leftovers
 waiting for a future release to erase them. Most are the opposite: the
 design deliberately keeps a human on the critical path where a machine
 holding the same power would be the weakest link. The age keys no

@@ -63,7 +63,7 @@ VPS playbook moves SSH (see [Provision the host](/docs/how-to/provision-a-host/)
 Mailpit), plus `authelia.notifier.*` (SMTP address, sender,
 `password: '{{ env "SMTP_PASSWORD" }}'`) and per-app mail keys
 (`firefly.mail_from`, `affine.smtp_*`). A real relay is **required** for
-hosting environments: the onboarding **mail** row stays open until the
+hosting environments: the onboarding **mail** stage stays open until the
 block exists, `SMTP_PASSWORD` is set, and the handshake verifies
 ([prepare SMTP](/docs/how-to/prepare-smtp/#confirm-it-works-without-sending-an-email)).
 
@@ -158,7 +158,7 @@ otherwise: `--force` overwrites them, `--adopt` records them as the new baseline
 | Hosting model ("Where will this family cloud live?") | which hosting environment exists besides `dev`; one home per project |
 | Identity and network | `domain`, `realm`, `admin_email`, `acme_email`, `app_timezone` |
 | Service hostnames | `shared.subdomains` (standard set or custom per service) |
-| Outbound mail | the `smtp` block — **required**; deferral keeps the mail row open |
+| Outbound mail | the `smtp` block — **required**; deferral keeps the mail stage open |
 | Family accounts | `lldap.users` / `lldap.groups` per member (login id, display name, email, admin?) |
 | Backups | `restic.repository` (empty disables) and the schedules |
 | Remote server | `remote_host` / `remote_user` / `remote_port` / `remote_dir` |
