@@ -23,7 +23,7 @@ jobs:
 
       # Keep in sync with HUGO_VERSION in netlify.toml and the Blowfish
       # compatibility range (see README "Prerequisites").
-      - uses: peaceiris/actions-hugo@daaf73efb31428f234303310b0d6d7a5f6e6c863 # v3
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
         with:
           hugo-version: '0.168.0'
           extended: true
