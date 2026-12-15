@@ -1,0 +1,65 @@
+name: Feature Request
+description: Suggest new content or an enhancement for the site
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please fill out the sections below.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What is missing or hard to find? Describe the gap you ran into.
+      placeholder: I was looking for documentation on ... but couldn't find ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe what you'd like to see on the site
+      placeholder: A how-to guide covering ... / a section on ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: What kind of change is this?
+      options:
+        - New documentation page
+        - Improve an existing page
+        - Site feature (search, navigation, theming, …)
+        - Blog post
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you worked around this gap another way?
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add any other context, mockups, or examples here
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates
+          required: true
+        - label: I have checked the current docs so this isn't already covered
+          required: true
+        - label: I am willing to help write this content
+          required: false

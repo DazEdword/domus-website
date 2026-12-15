@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The Blowfish theme is a submodule pinned to its upstream tags; keep it
+  # current so theme security fixes arrive as reviewable PRs. Bumps stay
+  # chore (no docs release needed for them).
+  - package-ecosystem: gitsubmodules
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore
