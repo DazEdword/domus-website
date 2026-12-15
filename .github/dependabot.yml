@@ -8,7 +8,7 @@ updates:
   # The Blowfish theme is a submodule pinned to its upstream tags; keep it
   # current so theme security fixes arrive as reviewable PRs. Bumps stay
   # chore (no docs release needed for them).
-  - package-ecosystem: gitsubmodules
+  - package-ecosystem: gitsubmodule
     directory: /
     schedule:
       interval: weekly
