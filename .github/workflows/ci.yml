@@ -10,18 +10,22 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  build:
+    name: Build & Link Check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
+          persist-credentials: false
 
       # Keep in sync with HUGO_VERSION in netlify.toml and the Blowfish
       # compatibility range (see README "Prerequisites").
-      - uses: peaceiris/actions-hugo@v3
+      - uses: peaceiris/actions-hugo@daaf73efb31428f234303310b0d6d7a5f6e6c863 # v3
         with:
-          hugo-version: '0.167.0'
+          hugo-version: '0.168.0'
           extended: true
 
       - name: Build
@@ -33,7 +37,7 @@ jobs:
       # fragments for every href in the built HTML (menus, aliases,
       # shortcodes included). Network URLs are skipped by --offline.
       - name: Link check
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
             --offline
@@ -45,18 +49,25 @@ jobs:
             public
           fail: true
 
-  secrets:
-      name: Trufflehog secrets scan
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout code
-          uses: actions/checkout@v6
-          with:
-            fetch-depth: 0
+  lint:
+    name: Lint Config
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-        - name: Run TruffleHog
-          uses: trufflesecurity/trufflehog@v3.95.3
-          with:
-            base: ${{ github.event.pull_request.base.sha }}
-            head: ${{ github.event.pull_request.head.sha }}
-            extra_args: --only-verified
+      - name: Install yamllint
+        run: sudo apt-get update && sudo apt-get install -y yamllint
+
+      - name: Run yamllint
+        run: yamllint -d relaxed .github
+
+  verify:
+    # Job id (not display name) forms the required-check contexts that the
+    # protect-main ruleset pins: "verify / <called job name>".
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verify.yml

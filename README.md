@@ -2,13 +2,16 @@
 
 Website and Documentation for Domus Cloud.
 
+[![CI](https://github.com/DazEdword/domus-website/actions/workflows/ci.yml/badge.svg)](https://github.com/DazEdword/domus-website/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DazEdword/domus-website/badge)](https://scorecard.dev/viewer/?uri=github.com/DazEdword/domus-website)
+
 Built with [Hugo](https://gohugo.io/) and the
-[Blowfish](https://blowfish.page/) theme (v3.9.0, installed as a git submodule
+[Blowfish](https://blowfish.page/) theme (v3.12.0, installed as a git submodule
 in `themes/blowfish`).
 
 ## Prerequisites
 
-- `hugo` **0.164.0+ extended** (Blowfish v3.9.0 requires Hugo >= 0.164.0, <= 0.167.0)
+- `hugo` **0.168.0+ extended** (Blowfish v3.12.0 requires Hugo >= 0.168.0, <= 0.171.0)
 - `git`
 
 ## Setup
@@ -79,9 +82,26 @@ Netlify site):
 
 - Build command: `hugo --gc --minify`
 - Publish dir: `public/`
-- `HUGO_VERSION` is pinned to `0.167.0` (Blowfish v3.9.0's supported
+- `HUGO_VERSION` is pinned to `0.168.0` (Blowfish v3.12.0's supported
   window) and `GIT_SUBMODULE_STRATEGY=recursive` so the theme is checked
   out during CI builds.
 
 Deploy previews build with `-b $DEPLOY_PRIME_URL` so links resolve correctly
 on preview URLs.
+
+## CI & Security
+
+Every PR and push to `main` runs (`.github/workflows/`):
+
+- `ci.yml` — production Hugo build, offline link/anchor check (lychee),
+  yamllint of `.github`, plus the security scans from `verify.yml`.
+- `verify.yml` — TruffleHog (verified secrets), Trivy filesystem and
+  configuration scans; CRITICAL/HIGH findings fail the build.
+- `scorecard.yml` — OSSF Scorecard on `main` (push + weekly), results
+  published to the badge above.
+- `pr-lint.yml` — Conventional Commits PR titles.
+- `release.yml` — release-please; Dependabot keeps Actions and the theme
+  submodule current.
+
+All third-party actions are pinned to commit SHAs. Security issues: see
+[SECURITY.md](SECURITY.md).

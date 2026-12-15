@@ -1,19 +1,27 @@
+name: release-please
+
 on:
   push:
     branches:
       - main
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read # jobs declare their own scopes
 
-name: release-please
+concurrency:
+  # pushes to main must update one release PR at a time
+  group: release-please
+  cancel-in-progress: false
 
 jobs:
   release-please:
+    name: Create Release PR
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # update the release PR and publish the tag
+      pull-requests: write # open/maintain the release PR
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@8b8fd2cc23b2e18957157a9d923d75aa0c6f6ad5 # v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           release-type: simple

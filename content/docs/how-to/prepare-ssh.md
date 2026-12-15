@@ -46,7 +46,7 @@ matching `remote_host` / `remote_user` / `remote_port` from your
 
 ```ssh
 # Homelab — LAN address, standard port
-Host 192.168.1.10
+Host 192.168.10.75
   ControlMaster auto
   ControlPersist 10m
   ControlPath ~/.ssh/cm-%r@%h:%p

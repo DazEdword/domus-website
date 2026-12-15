@@ -151,12 +151,12 @@ flowchart TD
     REM(["🌍 Devices off-LAN"])
 
     subgraph Public["Public DNS"]
-        DNS["Zone<br/>A/AAAA *.yourdomain.com → 192.168.1.75<br/>TXT _acme-challenge via deSEC API"]
+        DNS["Zone<br/>A/AAAA *.yourdomain.com → 192.168.10.75<br/>TXT _acme-challenge via deSEC API"]
         LE["Let's Encrypt<br/>DNS-01 validation"]
     end
 
     subgraph Router["Router network services"]
-        RDNS["Router DNS + DHCP<br/>yourdomain.com → 192.168.1.75<br/>for every LAN client"]
+        RDNS["Router DNS + DHCP<br/>yourdomain.com → 192.168.10.75<br/>for every LAN client"]
         WG["WireGuard<br/>tunnels off-LAN devices in<br/>same names · same private IPs"]
     end
 

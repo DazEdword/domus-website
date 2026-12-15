@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a bug with the website or a documentation issue
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! For **security**
+        issues, please use
+        [private vulnerability reporting](https://github.com/DazEdword/domus-website/security/advisories/new)
+        instead of opening an issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of the bug
+      placeholder: What happened? What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Go to 'https://domuscloud.cc/...'
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: What part of the site is affected?
+      options:
+        - Documentation content (wrong/outdated)
+        - Page rendering / layout
+        - Broken link / missing page
+        - Search
+        - Site behavior (navigation, theme switch, …)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL
+      description: Which page(s) does this affect?
+      placeholder: e.g., https://domuscloud.cc/docs/how-to/prepare-ssh/
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Device
+      description: What browser and OS are you seeing this on?
+      placeholder: e.g., Firefox 142 on Linux, Safari on iOS 19
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem here (screenshots welcome)
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to avoid duplicates
+          required: true
+        - label: This is not a security vulnerability (those go to private reporting)
+          required: true

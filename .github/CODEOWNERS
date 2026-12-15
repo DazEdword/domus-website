@@ -1,0 +1,14 @@
+# Review ownership for domus-website.
+#
+# Eduardo is the sole maintainer; every change needs his sign-off. The
+# sensitive-area entries below are informational for now (same owner) but
+# make the blast radius explicit and pre-wire future co-maintainers.
+
+# Everything.
+* @DazEdword
+
+# CI/CD and the release pipeline — a regression here becomes a supply-chain
+# or content-injection incident on a public site.
+/.github/ @DazEdword
+/netlify.toml @DazEdword
+/config/ @DazEdword
