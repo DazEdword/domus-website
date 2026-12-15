@@ -31,9 +31,9 @@ network:
   version: 2
   ethernets:
     eno1:
-      addresses: [192.168.1.75/24]
-      routes: [{ to: default, via: 192.168.1.1 }]
-      nameservers: { addresses: [192.168.1.1] }
+      addresses: [192.168.10.75/24]
+      routes: [{ to: default, via: 192.168.10.1 }]
+      nameservers: { addresses: [192.168.10.1] }
 ```
 
 The same address goes in `project.yaml` as `remote_host` for homelab,
@@ -49,7 +49,7 @@ without hairpin NAT. Options, best first:
   pfSense/OPNsense with unbound/dnsmasq) accept either a wildcard A
   override for the domain or a local zone. Example (dnsmasq-style):
   ```text
-  address=/yourdomain.com/192.168.1.75
+  address=/yourdomain.com/192.168.10.75
   ```
   which maps *the whole domain* (apex and every subdomain) to the box,
   exactly what the stack expects.
@@ -62,7 +62,7 @@ without hairpin NAT. Options, best first:
 Proof from any LAN client:
 
 ```bash
-dig +short auth.yourdomain.com      # → 192.168.1.75
+dig +short auth.yourdomain.com      # → 192.168.10.75
 getent hosts photos.yourdomain.com  # on the box itself too
 ```
 
@@ -103,12 +103,12 @@ your router's WG app generates QR configs phones can scan):
 [Interface]                # the laptop/phone
 PrivateKey = <client.key>
 Address = 10.8.0.2/32
-DNS = 192.168.1.1          # or the box itself — must resolve yourdomain.com!
+DNS = 192.168.10.1          # or the box itself — must resolve yourdomain.com!
 
 [Peer]
 PublicKey = <server.pub>
 Endpoint = yourdomain.com:51820
-AllowedIPs = 192.168.1.0/24, 10.8.0.1/32
+AllowedIPs = 192.168.10.0/24, 10.8.0.1/32
 PersistentKeepalive = 25
 ```
 
@@ -120,7 +120,7 @@ home; when it doesn't, you get the public A record and a refused
 connection.
 
 Proof: connect, then `dig +short auth.yourdomain.com` returns
-192.168.1.75 and `curl -I https://auth.yourdomain.com` gives a
+192.168.10.75 and `curl -I https://auth.yourdomain.com` gives a
 200-shaped answer.
 
 ## 4. Optional: NFS share for the local backup copy
@@ -132,7 +132,7 @@ playbook will wire the **fstab entry and mount** for you
 but it cannot export the share. On the NAS/box that hosts it:
 
 ```text
-/srv/backups  192.168.1.75(rw,sync,no_subtree_check)
+/srv/backups  192.168.10.75(rw,sync,no_subtree_check)
 ```
 
 (`exports` + `exportfs -ra`). The playbook's mount matches this path
