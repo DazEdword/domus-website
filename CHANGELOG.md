@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/DazEdword/domus-website/compare/v0.4.0...v0.5.0) (2026-12-21)
+
+
+### Features
+
+* soft launch note ([#21](https://github.com/DazEdword/domus-website/issues/21)) ([30ecd84](https://github.com/DazEdword/domus-website/commit/30ecd84cd246dff6bf2949929d4f035e37b59e43))
+
 ## [0.4.0](https://github.com/DazEdword/domus-website/compare/v0.3.0...v0.4.0) (2026-12-14)
 
 
