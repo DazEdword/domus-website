@@ -1,4 +1,4 @@
-/* Homepage pre-release notice: reuse Blowfish's built-in [!warning] admonition,
+/* Homepage pre-release notice: reuse Blowfish's built-in [!note] admonition,
    just amplified so it reads as a banner. See content/_index.md.
    Scoped through the landing hero's `sm:text-center` prose column, which
    wraps _index.md content, so docs admonitions keep their default look. */
@@ -9,15 +9,26 @@
   text-align: left;
 }
 
-/* Make the homepage warning read as a prominent banner. */
-.sm\:text-center .admonition[data-type="warning"] {
+/* Make the homepage note read as a prominent banner, recolored from the
+   theme's default sky to the approved palette (css/schemes/glow.css) via
+   Blowfish's --adm-note-* variables (see render-blockquote.html). */
+.sm\:text-center .admonition[data-type="note"] {
+  --adm-note-border: rgb(var(--glow-teal));
+  --adm-note-bg: rgb(var(--color-primary-100));
+  --adm-note-text: rgb(var(--color-neutral-600));
+
   border-width: 2px;
   border-left-width: 6px;
-  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 10px 30px rgb(var(--glow-cyan), 0.35);
   font-weight: 500;
   margin-block: 0.75rem 2.5rem;
 }
 
-html.dark .sm\:text-center .admonition[data-type="warning"] {
-  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.2);
+/* Dark surface + cyan text, mirroring the CTA/button treatment. */
+html.dark .sm\:text-center .admonition[data-type="note"] {
+  --adm-note-border: rgb(var(--glow-cyan));
+  --adm-note-bg: rgb(var(--color-neutral-800));
+  --adm-note-text: rgb(var(--glow-cyan));
+
+  box-shadow: 0 10px 30px rgb(var(--glow-cyan), 0.2);
 }
