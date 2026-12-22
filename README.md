@@ -6,12 +6,12 @@ Website and Documentation for Domus Cloud.
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DazEdword/domus-website/badge)](https://scorecard.dev/viewer/?uri=github.com/DazEdword/domus-website)
 
 Built with [Hugo](https://gohugo.io/) and the
-[Blowfish](https://blowfish.page/) theme (v3.12.0, installed as a git submodule
+[Blowfish](https://blowfish.page/) theme (v3.13.0, installed as a git submodule
 in `themes/blowfish`).
 
 ## Prerequisites
 
-- `hugo` **0.168.0+ extended** (Blowfish v3.12.0 requires Hugo >= 0.168.0, <= 0.171.0)
+- `hugo` **0.172.3 extended** (Blowfish v3.13.0 requires Hugo >= 0.169.0, <= 0.172.3)
 - `git`
 
 ## Setup
@@ -82,7 +82,7 @@ Netlify site):
 
 - Build command: `hugo --gc --minify`
 - Publish dir: `public/`
-- `HUGO_VERSION` is pinned to `0.168.0` (Blowfish v3.12.0's supported
+- `HUGO_VERSION` is pinned to `0.172.3` (Blowfish v3.13.0's supported
   window) and `GIT_SUBMODULE_STRATEGY=recursive` so the theme is checked
   out during CI builds.
 
