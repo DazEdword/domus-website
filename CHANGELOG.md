@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/DazEdword/domus-website/compare/v0.5.0...v0.6.0) (2026-12-22)
+
+
+### Features
+
+* bump themes/blowfish from `2b03710` to `40f1317` ([#23](https://github.com/DazEdword/domus-website/issues/23)) ([ba53f7a](https://github.com/DazEdword/domus-website/commit/ba53f7a05b4e2b3194b8cefd8da91b02304b3ddc))
+
 ## [0.5.0](https://github.com/DazEdword/domus-website/compare/v0.4.0...v0.5.0) (2026-12-21)
 
 
