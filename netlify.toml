@@ -3,7 +3,7 @@ publish = "public"
 command = "hugo --gc --minify"
 
 [build.environment]
-HUGO_VERSION = "0.168.0"
+HUGO_VERSION = "0.172.3"
 HUGO_ENABLEGITINFO = "true"
 GIT_SUBMODULE_STRATEGY = "recursive"
 
@@ -20,7 +20,7 @@ Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
 Cross-Origin-Opener-Policy = "same-origin"
 
 [context.production.environment]
-HUGO_VERSION = "0.168.0"
+HUGO_VERSION = "0.172.3"
 HUGO_ENV = "production"
 HUGO_ENABLEGITINFO = "true"
 
@@ -28,7 +28,7 @@ HUGO_ENABLEGITINFO = "true"
 command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
 [context.deploy-preview.environment]
-HUGO_VERSION = "0.168.0"
+HUGO_VERSION = "0.172.3"
 
 [context.branch-deploy.environment]
-HUGO_VERSION = "0.168.0"
+HUGO_VERSION = "0.172.3"
