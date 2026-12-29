@@ -46,7 +46,7 @@ Powered by Firefly III.
 Shopping list, pantry view, and recipes everyone can manage. Powered by KitchenOwl.
 {{< /feature >}}
 {{< feature icon="pgpkey" title="Passwords" >}}
-Passwords and secrets vault. Powered by Vaultwarden (Bitwarden compatible).
+Passwords and secrets vault (Bitwarden compatible).
 Powered by Vaultwarden.
 {{< /feature >}}
 {{< feature icon="lock" title="One Login" >}}
