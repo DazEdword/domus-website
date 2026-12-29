@@ -73,7 +73,8 @@ Never pre-hash OIDC client secrets: Authelia hashes internally.
 ### OIDC client secrets (long random)
 
 One per relying app: `IMMICH_OIDC_SECRET`, `SEAFILE_OIDC_SECRET`,
-`AFFINE_OIDC_SECRET`, `KITCHENOWL_OIDC_SECRET`. Fully automated in one
+`AFFINE_OIDC_SECRET`, `KITCHENOWL_OIDC_SECRET`,
+`VAULTWARDEN_OIDC_SECRET`. Fully automated in one
 direction: the same plaintext lives once in the vault and is injected
 into **both** Authelia and the app at deploy time. One exception:
 AFFiNE's paste into its admin UI is one-time, env-blind by the app's
@@ -91,6 +92,7 @@ design ([see bootstrap](/docs/how-to/bootstrap-apps/)).
 | `FIREFLY_CRON_TOKEN` | random | Firefly cron auth |
 | `KITCHENOWL_DB_PASSWORD` | random | KitchenOwl database |
 | `KITCHENOWL_JWT_SECRET` | random | KitchenOwl tokens |
+| `VAULTWARDEN_DB_PASSWORD` | random | Passwords → Postgres |
 
 ### Mail and DNS
 

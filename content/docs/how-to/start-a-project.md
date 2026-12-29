@@ -28,7 +28,7 @@ cross-checking saves a re-run and fresh keys):
 | Admin email | Directory/notification admin |
 | **ACME email** | **A real one: Let's Encrypt expiry notices go here** |
 | Timezone(s) | Infrastructure stays UTC (`timezone`); your wall clock is `app_timezone` (app day boundaries and the backup window) |
-| Service hostnames | Standard set (auth/calendar/contacts/drive/photos/wiki/accounting/shopping) or custom per service |
+| Service hostnames | Standard set (auth/calendar/contacts/drive/photos/wiki/accounting/shopping/passwords) or custom per service |
 | SMTP | **Required.** Host/port/user/from ([the email config and its app password](/docs/how-to/prepare-smtp/)) |
 | Family roster | Per member: login id, display name, email, admin?; the wizard also asks the expected user count, which sizes resource tiers |
 | Restic repository | `b2:<bucket>` ([the bucket must already exist](/docs/how-to/prepare-backblaze-b2/)); empty disables backups |

@@ -40,6 +40,12 @@ covered in detail by this documentation.
 - **KitchenOwl** (`shopping-family`): the first OIDC sign-in at the
   shopping URL silently creates the account; create the family: the
   rest of the household joins by invite link/QR.
+- **Vault organization** (`passwords`): the first SSO sign-in at the
+  passwords URL creates and attaches the vault account. Sign in as the
+  admin and create the shared organization if so you desire. Only admins
+  may create orgs; members then accept an invitation by email (needs the
+  mail relay working, see below). Everyone sets their own master
+  password, which SSO **cannot** recover.
 
 ## Verify services
 

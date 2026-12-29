@@ -83,7 +83,7 @@ The LAN-side pieces (router DNS, WireGuard) belong to
 dig +short yourdomain.com @1.1.1.1
 dig +short "auth.yourdomain.com" @1.1.1.1
 # For every service name you plan to use:
-for s in auth calendar contacts drive photos wiki accounting shopping; do
+for s in auth calendar contacts drive photos wiki accounting shopping passwords; do
   echo "$s -> $(dig +short "$s.yourdomain.com" @1.1.1.1)"
 done
 

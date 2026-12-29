@@ -56,8 +56,8 @@ enrollment. With 2FA enforced, DAV clients will later need
 [app-specific passwords](/docs/how-to/connect-devices/#calendar--contacts-caldav--carddav).
 {{< /step >}}
 {{< step title="Connect their devices" number="4" >}}
-Immich, Seafile, KitchenOwl invites, calendar accounts. See
-[connect devices](/docs/how-to/connect-devices/).
+Immich, Seafile, KitchenOwl invites, vault organization invite,
+calendar accounts. See [connect devices](/docs/how-to/connect-devices/).
 {{< /step >}}
 {{< /steps >}}
 

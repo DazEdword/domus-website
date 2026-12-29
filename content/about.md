@@ -31,6 +31,7 @@ looks like this:
 | Google Docs or Notion | AFFiNE |
 | Google Sheets or Mint | Firefly III |
 | Google Keep | KitchenOwl |
+| Google Password Manager / 1Password | Vaultwarden |
 | Google SSO | Authelia + LLDAP |
 
 Every service in the stack is a well-maintained open-source project.

@@ -160,7 +160,8 @@ detail is in
    account (law #8).
 2. **Apps:** Seafile admin (change the generated password immediately),
    then AFFiNE's first admin and one-time OIDC wiring, Firefly's setup
-   wizard, and the KitchenOwl family on its first OIDC sign-in.
+   wizard, the KitchenOwl family on its first OIDC sign-in, and the
+   vault organization on your first SSO sign-in at `passwords.<domain>`.
 3. **Proofs:** one calendar and one contact confirmed on a second
    device; a password-reset mail arriving (check spam too, SPF/DKIM
    decide); `domus restore verify --from prod` against the snapshot you
@@ -178,7 +179,8 @@ detail is in
 Hand out temporary passwords out of band; everyone signs in, changes
 theirs, and registers 2FA. Their enrollment is routine because yours
 happened in step 6. Devices follow per-service: DAVx5/Apple/Thunderbird,
-Immich, Seafile, KitchenOwl invites 🏠 (+WireGuard profiles for
+Immich, Seafile, KitchenOwl invites, vault organization invites 🏠
+(+WireGuard profiles for
 off-LAN devices). Later roster changes go through `lldap.users` →
 generate → deploy → `bootstrap --step lldap-admin`.
 

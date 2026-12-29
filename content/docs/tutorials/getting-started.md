@@ -108,7 +108,7 @@ containers into reachable services:
 **Resolve `*.dev.home`**: if your router or local DNS doesn't already answer for it, add a hosts entry on this machine:
 
 ```bash
-echo "127.0.0.1   auth.dev.home calendar.dev.home contacts.dev.home photos.dev.home drive.dev.home wiki.dev.home accounting.dev.home shopping.dev.home" | sudo tee -a /etc/hosts
+echo "127.0.0.1   auth.dev.home calendar.dev.home contacts.dev.home photos.dev.home drive.dev.home wiki.dev.home accounting.dev.home shopping.dev.home passwords.dev.home" | sudo tee -a /etc/hosts
 ```
 
 **Trust Caddy's internal CA**: dev serves real HTTPS with a self-signed root, so trust `pki/authorities/local/root.crt` from `caddy_data` once per OS ([how and why](/docs/explanation/why-https-everywhere/#trusting-caddys-internal-ca)). Without it, every browser warns and Authelia's session cookies won't settle.
@@ -133,6 +133,7 @@ It seeds the directory (the wizard's dev test users become real accounts), gives
 | Wiki | `https://wiki.dev.home` |
 | Accounting | `https://accounting.dev.home` |
 | Shopping | `https://shopping.dev.home` |
+| Passwords | `https://passwords.dev.home` |
 | Mail catcher (dev only) | `http://localhost:8025` (Mailpit); everything "sent" lands here |
 
 One login at the portal reaches all of them, which is the whole point

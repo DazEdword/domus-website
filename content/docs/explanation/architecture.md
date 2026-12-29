@@ -41,6 +41,7 @@ flowchart TD
         Seafile["Seafile<br/>file sync"]
         Radicale["Radicale<br/>calendar + contacts"]
         KitchenOwl["KitchenOwl<br/>groceries + recipes"]
+        Vault["Vaultwarden<br/>password vault"]
     end
 
     subgraph Extras["User-managed services"]
@@ -67,7 +68,7 @@ flowchart TD
     Access -.->|"SSO"| Apps
 
     Access -->|"config & users"| Postgres
-    Immich & AFFiNE & Firefly --> Postgres
+    Immich & AFFiNE & Firefly & Vault --> Postgres
     Immich & Seafile & AFFiNE & Firefly --> Valkey
     Seafile --> MariaDB
 
@@ -82,8 +83,8 @@ flowchart TD
 | Edge | **Caddy** | Automatic HTTPS (plain image or the `-desec` variant), one virtual host per subdomain, forward-auth to the portal |
 | Identity | **Authelia** | Single sign-on portal, TOTP/passkey 2FA, OIDC provider, access policies |
 | Identity | **LLDAP** | The user/group directory behind every login |
-| Apps | **Radicale, Immich, Seafile, AFFiNE, Firefly III, KitchenOwl** | Calendar/contacts, photos, files, wiki, finance, groceries |
-| User-managed | **External_services** | Your own apps (media server, vault, custom services) on their own vhosts (no portal relation except Edge ingress) |
+| Apps | **Radicale, Immich, Seafile, AFFiNE, Firefly III, KitchenOwl, Vaultwarden** | Calendar/contacts, photos, files, wiki, finance, groceries, passwords |
+| User-managed | **External_services** | Your own apps (media server, home automation, custom services) on their own vhosts (no portal relation except Edge ingress) |
 | Data | **PostgreSQL (VectorChord), Valkey, MariaDB** | Shared relational store + vector search, cache/queues, Seafile's own database |
 | Resilience | **Restic scheduler** | Daily encrypted snapshots of every volume to Backblaze B2 |
 | Dev mail | **Mailpit** | The dev profile's SMTP catcher for testing |
@@ -121,8 +122,10 @@ sequenceDiagram
 {{< /mermaid >}}
 
 Services never manage their own accounts: authentication is delegated to
-Authelia via OIDC (Immich, Seafile, AFFiNE, KitchenOwl), header
-injection (Firefly III), or basic auth over CalDAV/CardDAV (Radicale).
+Authelia via OIDC (Immich, Seafile, AFFiNE, KitchenOwl, Vaultwarden),
+header injection (Firefly III), or basic auth over CalDAV/CardDAV
+(Radicale).
+
 The directory of record is always LLDAP, and the directory itself is
 never publicly exposed. If needed, the admin UI can be reached over an SSH tunnel.
 
@@ -163,7 +166,7 @@ flowchart TD
     subgraph Home["Home server"]
         Caddy["Caddy · DNS-01<br/>TLS · per-subdomain virtual hosts"]
         Authelia["Authelia portal<br/>SSO · 2FA"]
-        Apps["Radicale · Immich · Seafile · AFFiNE · Firefly III · KitchenOwl"]
+        Apps["Radicale · Immich · Seafile · AFFiNE · Firefly III · KitchenOwl · Vaultwarden"]
     end
 
     LAN -.->|"DNS query"| RDNS
@@ -191,8 +194,8 @@ and [prepare the homelab network](/docs/how-to/prepare-homelab-network/).
 ## Data stores
 
 - **PostgreSQL with VectorChord** is shared by Authelia, LLDAP, Immich,
-  AFFiNE, and Firefly III. The VectorChord extension gives Immich's
-  reverse-image search its vector index, so one database serves
+  AFFiNE, Firefly III, and Vaultwarden. The VectorChord extension gives
+  Immich's reverse-image search its vector index, so one database serves
   relational and embedding workloads.
 - **Valkey** provides the cache and queue layer for Immich, Seafile,
   AFFiNE, and Firefly III.
