@@ -38,9 +38,9 @@ record); on `prod`, passkey or TOTP two-factor is enforced with
 ([why](/docs/explanation/why-https-everywhere/)).
 {{< /step >}}
 {{< step title="The app trusts the proxy" number="4" >}}
-Apps consume identity via OIDC (Immich, Seafile, AFFiNE, KitchenOwl) or
-trusted headers from the proxy (Firefly III, Radicale). They never
-store their own passwords.
+Apps consume identity via OIDC (Immich, Seafile, AFFiNE, KitchenOwl,
+Vaultwarden) or trusted headers from the proxy (Firefly III, Radicale).
+They never store their own passwords.
 {{< /step >}}
 {{< /steps >}}
 
@@ -85,6 +85,14 @@ plaintext, in one encrypted file, rendered into **both** Authelia and the
 relying app at deploy time. A mismatch between the two sides is almost
 always stale config, never a hash/rotation disagreement (the one rule:
 [keep them URL-safe](/docs/reference/secrets/#url-safe-oidc-secrets)).
+
+Passwords (Vaultwarden) is the deliberate exception to "no app manages
+its own secrets": the vault's master password is never in the vault
+file, never injected, and never recoverable — it encrypts the vault's
+contents client-side. SSO is the only sign-in path, the container
+publishes no port, and even the `/admin` panel runs tokenless behind
+the gateway's admin-group rule. Losing the master password loses the
+vault; the restore path is the restic snapshot, not a password reset.
 
 ## Protected environments
 

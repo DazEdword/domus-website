@@ -26,6 +26,7 @@ the first-run ritual for each app is in
 | **AFFiNE**: wiki & notes | Notion / Google Docs | `https://wiki.yourdomain.com` | Collaborative docs, kanban, whiteboards; desktop + mobile apps |
 | **Firefly III**: finances | Mint / spreadsheet budgets | `https://accounting.yourdomain.com` | Web only (PWA-able); multi-account, rules, budgets, reports in your `app_timezone` day boundaries |
 | **KitchenOwl**: groceries & recipes | Shared lists in group chat | `https://shopping.yourdomain.com` | Web + mobile apps; one shared family list, pantry, recipes; members join by invite link/QR |
+| **Vaultwarden**: passwords | 1Password / Google Password Manager | `https://passwords.yourdomain.com` | Bitwarden-compatible web vault; SSO sign-in only; shared family organization by email invite |
 
 ## Identity and access
 
@@ -39,7 +40,7 @@ the first-run ritual for each app is in
 | Component | Role | Notes |
 | --------- | ---- | ----- |
 | **Caddy** | Reverse proxy, TLS termination, one virtual host per subdomain, `forward_auth` | Image is `caddy` normally, `caddy-desec` when `tls: desec` (DNS-01 issuer). Caddy admin API exposed on dev only (`caddy_admin_enabled`). |
-| **PostgreSQL + VectorChord** | Shared application database (Authelia, LLDAP, Immich, AFFiNE, Firefly III) with vector search for Immich | Runs in UTC; no TZ configured. |
+| **PostgreSQL + VectorChord** | Shared application database (Authelia, LLDAP, Immich, AFFiNE, Firefly III, Vaultwarden) with vector search for Immich | Runs in UTC; no TZ configured. |
 | **Valkey** | Cache and job queue (Immich, Seafile, AFFiNE, Firefly III) | Memory cap via `valkey_memory`. |
 | **MariaDB** | Seafile's dedicated database | The one deliberate exception to the single-database rule (Seafile ships no first-party Postgres support). |
 | **Restic scheduler** | Daily encrypted snapshots of every volume to `RESTIC_REPOSITORY` | Runs only when `restic.enabled` (off in dev). [Backup strategy](/docs/explanation/backup-strategy/). |
@@ -54,6 +55,7 @@ Services never manage their own accounts:
 | App | Mechanism |
 | --- | --------- |
 | Immich, Seafile, AFFiNE, KitchenOwl | OIDC via Authelia (client secrets injected on both sides automatically) |
+| Vaultwarden | OIDC via Authelia, **SSO-only**: the app's own password login is disabled; the first SSO sign-in attaches the directory account to its vault |
 | Firefly III | Trusted header: the portal passes the authenticated user's email |
 | Radicale | HTTP basic auth (app-specific password when 2FA is enforced) |
 
@@ -76,13 +78,21 @@ Services never manage their own accounts:
   After that, directory accounts are created JIT on first SSO login.
 - **KitchenOwl:** the first OIDC sign-in silently creates the account;
   you then create the family and invite the rest by link/QR.
+- **Vaultwarden:** SSO is the only login path. The master password set
+  at first sign-in is the vault's only encryption key — neither SSO nor
+  an admin can recover a lost one, so the vault's restic backup is the
+  restore path. One admin creates the shared organization (only emails
+  in `VAULTWARDEN_ORG_CREATION_USERS` may create orgs); everyone else
+  joins by email invite. The server `/admin` panel runs tokenless: the
+  gateway's admin-group rule is its only gate, and the container
+  publishes no port. Opt out with `services.passwords: false`.
 - **Firefly III:** its setup wizard asks for a personal access key;
   that is `FIREFLY_APP_KEY` from the vault.
 
 ## Adding your own services
 
 The stack is plain Docker Compose generated from `project.yaml`. Adding
-a media server, a password vault, or home automation means extending the
+a media server or home automation means extending the
 compose template and one virtual host block; the same forward-auth
 pattern protects it with SSO for free. Apps you want to keep entirely
 separate (own repo, own compose) belong in `external_services` behind

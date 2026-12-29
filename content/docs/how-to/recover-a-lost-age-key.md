@@ -80,13 +80,14 @@ first deploy, because it now is.
    *choose* the new value for each secret before applying it below.
 2. **Postgres-bound values** (`POSTGRES_PASSWORD`, `AUTHELIA_DB_PASSWORD`,
    `IMMICH_DB_PASSWORD`, `LLDAP_DB_PASSWORD`, `AFFINE_DB_PASSWORD`,
-   `FIREFLY_DB_PASSWORD`, `KITCHENOWL_DB_PASSWORD`): local socket auth
+   `FIREFLY_DB_PASSWORD`, `KITCHENOWL_DB_PASSWORD`,
+   `VAULTWARDEN_DB_PASSWORD`): local socket auth
    still works without the old password.
 
    ```bash
    docker exec postgres psql -U postgres \
      -c "ALTER USER postgres WITH PASSWORD '…'"
-   # and likewise: ALTER USER authelia|immich|lldap|affine|firefly|kitchenowl …
+   # and likewise: ALTER USER authelia|immich|lldap|affine|firefly|kitchenowl|vaultwarden …
    ```
 
    The vault and the volumes now agree; `domus deploy up -e prod`

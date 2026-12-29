@@ -36,6 +36,7 @@ state, so re-running converges instead of duplicating.
 | `seafile-restart` | One restart, only when needed: Seafile's first boot overwrites the OAuth settings fragment; the probe sees it missing and domus restarts. |
 | `photos-admin` | Creates the first Immich admin (the manifest's admin-group account) via the setup-only API. It asks for a temporary password and creates the account, only once as the API confirms signup is open: never while immich is cold, never when an admin already exists. Never stored. SSO logins go through Authelia afterwards. (Wrong person administered? Promote from Administration → Users → Make Admin.) |
 | `backup-init` | `restic init` inside `restic-scheduler` (idempotent). **Must precede any `domus backup run`**: there is no repository until this exists. Proof it worked: `domus backup list -e <env>`. |
+| `vaultwarden-sso` | Verifies the vault can reach its SSO authority: probes the OIDC discovery document from *inside* the vault container (Vaultwarden logs nobody in until that fetch works, over TLS). Under `tls: internal` the dev overlay imports the Caddy root into the vault's trust store at container start, so the step restarts the service and re-runs the import once Caddy has minted the root. |
 
 (Backup rows appear only when restic is enabled; with no readable
 config they show as *unverified* rather than vanishing.)

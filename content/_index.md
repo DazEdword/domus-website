@@ -45,6 +45,10 @@ Powered by Firefly III.
 {{< feature icon="list" title="Groceries & Recipes" >}}
 Shopping list, pantry view, and recipes everyone can manage. Powered by KitchenOwl.
 {{< /feature >}}
+{{< feature icon="key" title="Passwords" >}}
+A Bitwarden-compatible family vault. SSO sign-in only; the master password stays yours.
+Powered by Vaultwarden.
+{{< /feature >}}
 {{< feature icon="lock" title="One Login" >}}
 Single sign-on with TOTP two-factor across every service, backed by a
 central user directory. Powered by Authelia + LLDAP.

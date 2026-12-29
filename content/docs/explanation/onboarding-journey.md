@@ -185,20 +185,25 @@ flag for any step below.
 5. [KitchenOwl](/docs/how-to/sign-off-the-stack/#applications): the first
    OIDC sign-in silently creates the account; create the household and
    invite the family by link or QR.
-6. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
+6. [Vault organization](/docs/how-to/sign-off-the-stack/#applications): the
+   first SSO sign-in at the passwords URL creates the vault account; as
+   the admin, create the shared organization and invite members by
+   email. Master passwords are unrecoverable — the backup restores the
+   vault, never the password.
+7. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.
-7. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): the
+8. [Prove outbound mail](/docs/how-to/sign-off-the-stack/#verify-services): the
    **mail** stage already verified the relay handshake without sending; trigger a
    password-reset from the portal and check the inbox and spam (on dev,
    the Mailpit UI) — that closes the deliverability question. If mail
    is still unconfigured, resets meanwhile need
    [the break-glass route](/docs/how-to/reset-a-password-break-glass/).
-8. [Prove one restore](/docs/how-to/sign-off-the-stack/#verify-services):
+9. [Prove one restore](/docs/how-to/sign-off-the-stack/#verify-services):
    `domus restore verify --from <env>` into dev's disposable volumes,
    inspect, then `restore verify destroy`. A backup that was never
    restored proves nothing.
-9. [Observability](/docs/how-to/sign-off-the-stack/#observability):
+10. [Observability](/docs/how-to/sign-off-the-stack/#observability):
    `domus deploy otel up -e <env>`, tunnel to Grafana, log in with
    `GRAFANA_ADMIN_*`, and confirm the Prometheus and Loki datasources
    answer.
@@ -212,8 +217,8 @@ With a live stack behind you, everything from here is yours to own.
    and registers 2FA. For later users: `lldap.users` → generate → deploy
    → `bootstrap --step lldap-admin`.
 2. [Connect devices](/docs/how-to/connect-devices/): the Immich, Seafile,
-   AFFiNE, and KitchenOwl apps, plus the DAVx5 / Apple / Thunderbird
-   endpoints. On self-signed dev, Seafile desktop needs
+   AFFiNE, and KitchenOwl apps, the Passwords web vault, plus the
+   DAVx5 / Apple / Thunderbird endpoints. On self-signed dev, Seafile desktop needs
    `--ignore-certificate-errors`; off-LAN devices get their WireGuard
    profiles.
 3. [Keep it running](/docs/how-to/keep-it-running/). These are standing

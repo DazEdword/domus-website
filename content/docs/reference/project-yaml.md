@@ -20,8 +20,9 @@ It contains two top-level blocks: `shared` holds values identical across environ
 | --- | ------- |
 | `branding.project_name` | User-facing project name |
 | `branding.project_slug` | Machine slug: names `/opt/<slug>`, the compose project, every volume, and the `<slug>-edge` network |
-| `subdomains` | Hostname label per service: `auth`, `calendar`, `contacts`, `drive`, `photos`, `wiki`, `accounting`, `shopping` |
-| `images` | Pinned image tags for every component (Caddy, both plain and the `-desec` variant, Authelia, Radicale, Immich server + ML, Postgres with VectorChord, Valkey, Seafile + MariaDB, AFFiNE, LLDAP, Firefly III, KitchenOwl web + backend, restic, alpine, Mailpit) |
+| `subdomains` | Hostname label per service: `auth`, `calendar`, `contacts`, `drive`, `photos`, `wiki`, `accounting`, `shopping`, `passwords` |
+| `services` | Optional per-service toggles, sparse by design: only deviations get a key (`shopping: false` drops that service; absent means the shipped default, currently all-on). `passwords: false` drops the Vaultwarden vault |
+| `images` | Pinned image tags for every component (Caddy, both plain and the `-desec` variant, Authelia, Radicale, Immich server + ML, Postgres with VectorChord, Valkey, Seafile + MariaDB, AFFiNE, LLDAP, Firefly III, KitchenOwl web + backend, Vaultwarden, restic, alpine, Mailpit) |
 | `timezone` | `TZ=` on infrastructure containers (logs only). Keep `Etc/UTC`; databases take no TZ at all |
 | `app_timezone` | `TZ=` on user-facing apps and their schedulers, plus Seafile's `TIME_ZONE`: your wall clock |
 | `postgres` | Port, superuser, database name |
@@ -32,7 +33,8 @@ It contains two top-level blocks: `shared` holds values identical across environ
 
 Image pins also live in the CLI's built-in defaults
 (`onboard.DefaultBase`); a pinned image moved here without its twin fails
-the drift test.
+the drift test. A missing `images` entry is not an error: generation falls
+back to the built-in pin, and `domus upgrade` fills the block in.
 
 ## `environments.<name>`
 

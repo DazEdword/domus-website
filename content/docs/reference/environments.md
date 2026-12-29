@@ -56,7 +56,8 @@ dev**: the volumes are deleted, permanently.
   hosting choice, with self-signed TLS, Mailpit, and seeded test users.
 - Hostnames must resolve: router DNS or a hosts entry for
   `auth.dev.home calendar.dev.home contacts.dev.home photos.dev.home
-  drive.dev.home wiki.dev.home accounting.dev.home shopping.dev.home`.
+  drive.dev.home wiki.dev.home accounting.dev.home shopping.dev.home
+  passwords.dev.home`.
 - Services reachable **without auth** on their container ports for quick
   checks: Radicale `:5232`, Immich `:2283`, Seafile `:8000`
   (`seafile_http_port`).

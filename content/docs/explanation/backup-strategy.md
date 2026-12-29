@@ -20,7 +20,8 @@ locally with a command.
 
 The snapshots are filesystem-level copies of the Docker volumes:
 databases (Postgres, MariaDB), uploaded photos, Seafile libraries, wiki
-data, app configuration state. Before each snapshot, `pre-backup.sh`
+data, the password vault, app configuration state. Before each
+snapshot, `pre-backup.sh`
 also takes consistent application-level db dumps, `pg_dump` for the
 Postgres databases and `mysqldump` for Seafile's MariaDB databases, which are
 then written to `/data/db_dumps` and included alongside the raw volumes
@@ -30,6 +31,11 @@ lets [a full system restore](/docs/how-to/restore-data/#full-system-rebuild)
 rebuild the machine as it was, while the dumps give a
 transactionally consistent restore path for any single database even if
 its raw volume is captured mid-write.
+
+One caveat on the password vault: its contents are encrypted with each
+user's master password, which lives in no backup anywhere. A restore
+returns the vault intact — unlocking it is still up to the member who
+set the password.
 
 ## Encryption and keys
 
