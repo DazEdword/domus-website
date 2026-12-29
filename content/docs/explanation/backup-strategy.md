@@ -33,8 +33,8 @@ transactionally consistent restore path for any single database even if
 its raw volume is captured mid-write.
 
 One caveat on the password vault: its contents are encrypted with each
-user's master password, which lives in no backup anywhere. A restore
-returns the vault intact — unlocking it is still up to the member who
+user's master password, which isn't backed up anywhere. A restore
+returns the vault intact, but unlocking it is still up to the member who
 set the password.
 
 ## Encryption and keys

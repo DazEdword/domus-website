@@ -124,8 +124,8 @@ sequenceDiagram
 Services never manage their own accounts: authentication is delegated to
 Authelia via OIDC (Immich, Seafile, AFFiNE, KitchenOwl, Vaultwarden),
 header injection (Firefly III), or basic auth over CalDAV/CardDAV
-(Radicale). Vaultwarden is the strictest case: SSO is its *only* login
-path.
+(Radicale).
+
 The directory of record is always LLDAP, and the directory itself is
 never publicly exposed. If needed, the admin UI can be reached over an SSH tunnel.
 

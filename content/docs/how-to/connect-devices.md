@@ -130,11 +130,10 @@ tab, or install it as a home-screen app via PWA on Android.
 ## Passwords (Vaultwarden)
 
 The vault lives at `https://passwords.yourdomain.com`; SSO is the only
-sign-in path, on every device. The first sign-in creates the vault
-account, and you set a master password then — it is the vault's only
-encryption key, and neither SSO nor an admin can recover a lost one.
-Shared logins come from the family organization: the admin creates it
-during [first startup](/docs/how-to/sign-off-the-stack/#applications),
+sign-in path on every device. The first sign-in creates the vault
+account, and you set a master password then, which becomes the vault's only
+encryption key. Shared logins come from the family organization:
+the admin creates it during [first startup](/docs/how-to/sign-off-the-stack/#applications),
 members accept by email invite.
 
 ## Homelab off-LAN devices

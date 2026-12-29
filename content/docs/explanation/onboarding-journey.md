@@ -188,8 +188,7 @@ flag for any step below.
 6. [Vault organization](/docs/how-to/sign-off-the-stack/#applications): the
    first SSO sign-in at the passwords URL creates the vault account; as
    the admin, create the shared organization and invite members by
-   email. Master passwords are unrecoverable — the backup restores the
-   vault, never the password.
+   email. Master passwords are unrecoverable.
 7. [Prove sync the hard way](/docs/how-to/sign-off-the-stack/#verify-services): put
    one calendar and one contact through a CalDAV/CardDAV round-trip and
    **confirm it on a second device**.

@@ -86,13 +86,11 @@ relying app at deploy time. A mismatch between the two sides is almost
 always stale config, never a hash/rotation disagreement (the one rule:
 [keep them URL-safe](/docs/reference/secrets/#url-safe-oidc-secrets)).
 
-Passwords (Vaultwarden) is the deliberate exception to "no app manages
+Passwords (Vaultwarden) is by design an exception to "no app manages
 its own secrets": the vault's master password is never in the vault
-file, never injected, and never recoverable — it encrypts the vault's
-contents client-side. SSO is the only sign-in path, the container
-publishes no port, and even the `/admin` panel runs tokenless behind
-the gateway's admin-group rule. Losing the master password loses the
-vault; the restore path is the restic snapshot, not a password reset.
+file, never injected, and not recoverable. It encrypts the vault's
+contents client-side. Losing the master password loses the
+vault.
 
 ## Protected environments
 
