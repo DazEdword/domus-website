@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0](https://github.com/DazEdword/domus-website/compare/v0.6.0...v0.7.0) (2026-12-29)
+
+
+### Features
+
+* document the Passwords (Vaultwarden) service ([#27](https://github.com/DazEdword/domus-website/issues/27)) ([7b2a930](https://github.com/DazEdword/domus-website/commit/7b2a9304fa7113202815ad4f2652b75bb27be397))
+
+
+### Bug Fixes
+
+* typo ([#32](https://github.com/DazEdword/domus-website/issues/32)) ([71c5eec](https://github.com/DazEdword/domus-website/commit/71c5eec8ebf6b569767403e38dead3d4022a4b0d))
+
 ## [0.6.0](https://github.com/DazEdword/domus-website/compare/v0.5.0...v0.6.0) (2026-12-22)
 
 
